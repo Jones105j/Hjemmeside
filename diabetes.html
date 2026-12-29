@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diabetestjek derhjemme – Jonas Svirkær</title>
+  <meta name="description" content="Ni spørgsmål, man kan svare på uden en blodprøve, og et program, der vurderer risikoen for type 2-diabetes. Gruppeprojekt på 1. semester." />
+  <meta name="theme-color" content="#05060f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jonassvirkaer.dk/diabetes.html" />
+  <meta property="og:title" content="Diabetestjek derhjemme – Jonas Svirkær" />
+  <meta property="og:description" content="Ni spørgsmål, man kan svare på uden en blodprøve, og et program, der vurderer risikoen for type 2-diabetes. Gruppeprojekt på 1. semester." />
+  <meta property="og:image" content="https://jonassvirkaer.dk/Assets/jonas.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23101a4a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle' fill='white'%3EJS%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" href="Assets/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <a class="spring" href="#indhold">Spring til indhold</a>
+  <div class="lys" aria-hidden="true"></div>
+
+  <main id="indhold" class="side">
+      <article class="projekt">
+        <header class="omslag top" data-omslag="diabetes">
+          <canvas aria-hidden="true"></canvas>
+          <nav class="nav side-nav" aria-label="Projekter">
+            <a class="hjemad" href="index.html">Jonas Svirkær</a>
+            <a class="et" href="droner.html">Droner</a>
+            <a class="et" href="stoej.html">Støj</a>
+            <a class="et" href="diabetes.html" aria-current="page">Diabetes</a>
+            <a class="et" href="golf.html">Golf</a>
+            <a class="et" href="server.html">AI-&#8288;server</a>
+            <a class="alle" href="index.html#projekter">Alle projekter</a>
+          </nav>
+          <div class="omslag-tekst">
+            <h1>Diabetestjek derhjemme</h1>
+            <p>Ni spørgsmål, man kan svare på uden en blodprøve, og et program, der vurderer risikoen for type 2-&#8288;diabetes.</p>
+          </div>
+        </header>
+        <dl class="fakta">
+          <div><dt>Gruppeprojekt</dt><dd>1. semester, efteråret 2025</dd></div>
+          <div><dt>Lavet med</dt><dd>Python, scikit-&#8288;learn, XGBoost og PyQt</dd></div>
+        </dl>
+
+        <nav class="kapitelnav" aria-label="Projektets dele">
+          <a href="#problemet">Problemet</a>
+          <a href="#loesningen">Løsningen</a>
+          <a href="#resultatet">Resultatet</a>
+          <a href="#forbehold">Forbehold</a>
+        </nav>
+
+        <section class="scene-del" id="problemet">
+          <div class="tekst">
+            <h2>Problemet</h2>
+            <p>Omkring fire ud af ti med diabetes ved ikke, at de har det.</p>
+            <p>Type 2-&#8288;diabetes kan ofte ikke mærkes i starten, men imens kan sygdommen skade blodkar, nerver og organer.</p>
+            <p>Vi ville undersøge, om oplysninger, man selv kender, er nok til at give et praj i tide.</p>
+          </div>
+          <figure>
+            <div class="ramme-felt">
+              <svg class="folk vis-ind" viewBox="0 0 390 254" role="img" aria-label="Ti personer. Seks er udfyldt, og fire er kun omrids"><g transform="translate(10 8)"><circle cx="29" cy="17" r="15"/><path d="M4 104V66A25 25 0 0 1 54 66V104Z"/></g><g transform="translate(88 8)"><circle cx="29" cy="17" r="15"/><path d="M4 104V66A25 25 0 0 1 54 66V104Z"/></g><g transform="translate(166 8)"><circle cx="29" cy="17" r="15"/><path d="M4 104V66A25 25 0 0 1 54 66V104Z"/></g><g transform="translate(244 8)"><circle cx="29" cy="17" r="15"/><path d="M4 104V66A25 25 0 0 1 54 66V104Z"/></g><g transform="translate(322 8)"><circle cx="29" cy="17" r="15"/><path d="M4 104V66A25 25 0 0 1 54 66V104Z"/></g><g transform="translate(10 136)"><circle cx="29" cy="17" r="15"/><path d="M4 104V66A25 25 0 0 1 54 66V104Z"/></g><g class="tom" transform="translate(88 136)"><circle cx="29" cy="17" r="15"/><path d="M4 104V66A25 25 0 0 1 54 66V104Z"/></g><g class="tom" transform="translate(166 136)"><circle cx="29" cy="17" r="15"/><path d="M4 104V66A25 25 0 0 1 54 66V104Z"/></g><g class="tom" transform="translate(244 136)"><circle cx="29" cy="17" r="15"/><path d="M4 104V66A25 25 0 0 1 54 66V104Z"/></g><g class="tom" transform="translate(322 136)"><circle cx="29" cy="17" r="15"/><path d="M4 104V66A25 25 0 0 1 54 66V104Z"/></g></svg>
+            </div>
+            <figcaption>De fire tomme figurer er dem, der ikke ved det. Tallet er et skøn for hele verden fra International Diabetes Federation.</figcaption>
+          </figure>
+        </section>
+
+        <section class="scene-del" id="loesningen">
+          <div class="tekst">
+            <h2>Løsningen</h2>
+            <p>Man udfylder ni felter om sig selv, og programmet svarer med en af fire risikogrupper. Er risikoen høj, foreslår det, at man kontakter sin læge.</p>
+            <p>Vi sammenlignede seks modeller. Det vigtigste var ikke at overse nogen, for en tur for meget til lægen er bedre end en overset sygdom.</p>
+          </div>
+          <figure>
+            <div class="ramme-felt">
+              <img src="Assets/diabetes-vaerktoej.webp" width="1588" height="798" loading="lazy" alt="Programmets brugerflade med felter til patientdata, et resultatfelt og en BMI-beregner" />
+            </div>
+            <figcaption>Vores program. De ni felter er til venstre, og svaret står i midten.</figcaption>
+          </figure>
+        </section>
+
+        <section class="scene-del">
+          <div class="tekst">
+            <h2>Hvad lægger den vægt&nbsp;på?</h2>
+            <p>Diabetes i familien betyder langt mere end alt andet. Derefter kommer alder og motion.</p>
+            <p>Det giver god mening, for familier deler både gener og vaner. Men det betyder også, at en ellers sund person kan få en høj risiko, bare fordi sygdommen er i familien.</p>
+          </div>
+          <figure>
+            <div class="ramme-felt">
+              <ol class="vaegt vis-ind">
+                <li style="--v:77.5"><span>Diabetes i familien</span><i></i></li>
+                <li style="--v:7.5"><span>Alder</span><i></i></li>
+                <li style="--v:4.7"><span>Motion</span><i></i></li>
+                <li style="--v:3.7"><span>BMI</span><i></i></li>
+                <li style="--v:1.7"><span>Talje og hofte</span><i></i></li>
+                <li style="--v:1.6"><span>Kost</span><i></i></li>
+                <li style="--v:1.2"><span>Rygning</span><i></i></li>
+                <li style="--v:1"><span>Søvn</span><i></i></li>
+                <li style="--v:.9"><span>Alkohol</span><i></i></li>
+              </ol>
+            </div>
+            <figcaption>De ni oplysninger, man giver programmet. Jo længere søjle, jo mere betyder svaret. Længderne er aflæst fra en figur i rapporten.</figcaption>
+          </figure>
+        </section>
+
+        <section class="resultat" id="resultatet">
+          <div class="tekst"><h2>Resultatet</h2></div>
+          <div class="kapitler">
+            <div class="tekst"><p>Vi testede modellen på 17.648 personer, den ikke kendte.</p><p>Hver prik er 100 af dem.</p></div>
+            <div class="tekst"><p>9.683 af dem havde type 2-&#8288;diabetes.</p><p>Det vidste vi, men modellen fik det ikke at vide.</p></div>
+            <div class="tekst"><p>Modellen fandt 69 ud af 100 af de syge. Det er de fyldte lyserøde prikker.</p><p>Den advarede også 3.733, som ikke havde diabetes. Det er prisen for at overse færre.</p></div>
+          </div>
+          <div class="felt ramme-felt" aria-hidden="true"><canvas></canvas><div class="maerker"></div></div>
+        </section>
+
+        <section class="scene-del">
+          <div class="tekst">
+            <h2>Er det lige så godt som en&nbsp;blodprøve?</h2>
+            <p>Nej. Da vi gav modellen blodsukker, insulin og hvilepuls i stedet, fandt den 81 ud af 100 syge. Med de ni spørgsmål fandt den 69.</p>
+            <p>Spørgsmålene kan altså give et praj, men de kan ikke erstatte lægen.</p>
+          </div>
+          <figure>
+            <div class="ramme-felt">
+              <ol class="hundreder">
+                <li><svg class="hundrede vis-ind" viewBox="0 0 198 198" aria-hidden="true"><circle cx="9" cy="9" r="7" style="--n:0"/><circle cx="29" cy="9" r="7" style="--n:1"/><circle cx="49" cy="9" r="7" style="--n:2"/><circle cx="69" cy="9" r="7" style="--n:3"/><circle cx="89" cy="9" r="7" style="--n:4"/><circle cx="109" cy="9" r="7" style="--n:5"/><circle cx="129" cy="9" r="7" style="--n:6"/><circle cx="149" cy="9" r="7" style="--n:7"/><circle cx="169" cy="9" r="7" style="--n:8"/><circle cx="189" cy="9" r="7" style="--n:9"/><circle cx="9" cy="29" r="7" style="--n:10"/><circle cx="29" cy="29" r="7" style="--n:11"/><circle cx="49" cy="29" r="7" style="--n:12"/><circle cx="69" cy="29" r="7" style="--n:13"/><circle cx="89" cy="29" r="7" style="--n:14"/><circle cx="109" cy="29" r="7" style="--n:15"/><circle cx="129" cy="29" r="7" style="--n:16"/><circle cx="149" cy="29" r="7" style="--n:17"/><circle cx="169" cy="29" r="7" style="--n:18"/><circle cx="189" cy="29" r="7" style="--n:19"/><circle cx="9" cy="49" r="7" style="--n:20"/><circle cx="29" cy="49" r="7" style="--n:21"/><circle cx="49" cy="49" r="7" style="--n:22"/><circle cx="69" cy="49" r="7" style="--n:23"/><circle cx="89" cy="49" r="7" style="--n:24"/><circle cx="109" cy="49" r="7" style="--n:25"/><circle cx="129" cy="49" r="7" style="--n:26"/><circle cx="149" cy="49" r="7" style="--n:27"/><circle cx="169" cy="49" r="7" style="--n:28"/><circle cx="189" cy="49" r="7" style="--n:29"/><circle cx="9" cy="69" r="7" style="--n:30"/><circle cx="29" cy="69" r="7" style="--n:31"/><circle cx="49" cy="69" r="7" style="--n:32"/><circle cx="69" cy="69" r="7" style="--n:33"/><circle cx="89" cy="69" r="7" style="--n:34"/><circle cx="109" cy="69" r="7" style="--n:35"/><circle cx="129" cy="69" r="7" style="--n:36"/><circle cx="149" cy="69" r="7" style="--n:37"/><circle cx="169" cy="69" r="7" style="--n:38"/><circle cx="189" cy="69" r="7" style="--n:39"/><circle cx="9" cy="89" r="7" style="--n:40"/><circle cx="29" cy="89" r="7" style="--n:41"/><circle cx="49" cy="89" r="7" style="--n:42"/><circle cx="69" cy="89" r="7" style="--n:43"/><circle cx="89" cy="89" r="7" style="--n:44"/><circle cx="109" cy="89" r="7" style="--n:45"/><circle cx="129" cy="89" r="7" style="--n:46"/><circle cx="149" cy="89" r="7" style="--n:47"/><circle cx="169" cy="89" r="7" style="--n:48"/><circle cx="189" cy="89" r="7" style="--n:49"/><circle cx="9" cy="109" r="7" style="--n:50"/><circle cx="29" cy="109" r="7" style="--n:51"/><circle cx="49" cy="109" r="7" style="--n:52"/><circle cx="69" cy="109" r="7" style="--n:53"/><circle cx="89" cy="109" r="7" style="--n:54"/><circle cx="109" cy="109" r="7" style="--n:55"/><circle cx="129" cy="109" r="7" style="--n:56"/><circle cx="149" cy="109" r="7" style="--n:57"/><circle cx="169" cy="109" r="7" style="--n:58"/><circle cx="189" cy="109" r="7" style="--n:59"/><circle cx="9" cy="129" r="7" style="--n:60"/><circle cx="29" cy="129" r="7" style="--n:61"/><circle cx="49" cy="129" r="7" style="--n:62"/><circle cx="69" cy="129" r="7" style="--n:63"/><circle cx="89" cy="129" r="7" style="--n:64"/><circle cx="109" cy="129" r="7" style="--n:65"/><circle cx="129" cy="129" r="7" style="--n:66"/><circle cx="149" cy="129" r="7" style="--n:67"/><circle cx="169" cy="129" r="7" style="--n:68"/><circle cx="189" cy="129" r="7" class="tom"/><circle cx="9" cy="149" r="7" class="tom"/><circle cx="29" cy="149" r="7" class="tom"/><circle cx="49" cy="149" r="7" class="tom"/><circle cx="69" cy="149" r="7" class="tom"/><circle cx="89" cy="149" r="7" class="tom"/><circle cx="109" cy="149" r="7" class="tom"/><circle cx="129" cy="149" r="7" class="tom"/><circle cx="149" cy="149" r="7" class="tom"/><circle cx="169" cy="149" r="7" class="tom"/><circle cx="189" cy="149" r="7" class="tom"/><circle cx="9" cy="169" r="7" class="tom"/><circle cx="29" cy="169" r="7" class="tom"/><circle cx="49" cy="169" r="7" class="tom"/><circle cx="69" cy="169" r="7" class="tom"/><circle cx="89" cy="169" r="7" class="tom"/><circle cx="109" cy="169" r="7" class="tom"/><circle cx="129" cy="169" r="7" class="tom"/><circle cx="149" cy="169" r="7" class="tom"/><circle cx="169" cy="169" r="7" class="tom"/><circle cx="189" cy="169" r="7" class="tom"/><circle cx="9" cy="189" r="7" class="tom"/><circle cx="29" cy="189" r="7" class="tom"/><circle cx="49" cy="189" r="7" class="tom"/><circle cx="69" cy="189" r="7" class="tom"/><circle cx="89" cy="189" r="7" class="tom"/><circle cx="109" cy="189" r="7" class="tom"/><circle cx="129" cy="189" r="7" class="tom"/><circle cx="149" cy="189" r="7" class="tom"/><circle cx="169" cy="189" r="7" class="tom"/><circle cx="189" cy="189" r="7" class="tom"/></svg><h3>Ni spørgsmål</h3><p>69 ud af 100 fundet</p></li>
+                <li><svg class="hundrede vis-ind" viewBox="0 0 198 198" aria-hidden="true"><circle cx="9" cy="9" r="7" style="--n:0"/><circle cx="29" cy="9" r="7" style="--n:1"/><circle cx="49" cy="9" r="7" style="--n:2"/><circle cx="69" cy="9" r="7" style="--n:3"/><circle cx="89" cy="9" r="7" style="--n:4"/><circle cx="109" cy="9" r="7" style="--n:5"/><circle cx="129" cy="9" r="7" style="--n:6"/><circle cx="149" cy="9" r="7" style="--n:7"/><circle cx="169" cy="9" r="7" style="--n:8"/><circle cx="189" cy="9" r="7" style="--n:9"/><circle cx="9" cy="29" r="7" style="--n:10"/><circle cx="29" cy="29" r="7" style="--n:11"/><circle cx="49" cy="29" r="7" style="--n:12"/><circle cx="69" cy="29" r="7" style="--n:13"/><circle cx="89" cy="29" r="7" style="--n:14"/><circle cx="109" cy="29" r="7" style="--n:15"/><circle cx="129" cy="29" r="7" style="--n:16"/><circle cx="149" cy="29" r="7" style="--n:17"/><circle cx="169" cy="29" r="7" style="--n:18"/><circle cx="189" cy="29" r="7" style="--n:19"/><circle cx="9" cy="49" r="7" style="--n:20"/><circle cx="29" cy="49" r="7" style="--n:21"/><circle cx="49" cy="49" r="7" style="--n:22"/><circle cx="69" cy="49" r="7" style="--n:23"/><circle cx="89" cy="49" r="7" style="--n:24"/><circle cx="109" cy="49" r="7" style="--n:25"/><circle cx="129" cy="49" r="7" style="--n:26"/><circle cx="149" cy="49" r="7" style="--n:27"/><circle cx="169" cy="49" r="7" style="--n:28"/><circle cx="189" cy="49" r="7" style="--n:29"/><circle cx="9" cy="69" r="7" style="--n:30"/><circle cx="29" cy="69" r="7" style="--n:31"/><circle cx="49" cy="69" r="7" style="--n:32"/><circle cx="69" cy="69" r="7" style="--n:33"/><circle cx="89" cy="69" r="7" style="--n:34"/><circle cx="109" cy="69" r="7" style="--n:35"/><circle cx="129" cy="69" r="7" style="--n:36"/><circle cx="149" cy="69" r="7" style="--n:37"/><circle cx="169" cy="69" r="7" style="--n:38"/><circle cx="189" cy="69" r="7" style="--n:39"/><circle cx="9" cy="89" r="7" style="--n:40"/><circle cx="29" cy="89" r="7" style="--n:41"/><circle cx="49" cy="89" r="7" style="--n:42"/><circle cx="69" cy="89" r="7" style="--n:43"/><circle cx="89" cy="89" r="7" style="--n:44"/><circle cx="109" cy="89" r="7" style="--n:45"/><circle cx="129" cy="89" r="7" style="--n:46"/><circle cx="149" cy="89" r="7" style="--n:47"/><circle cx="169" cy="89" r="7" style="--n:48"/><circle cx="189" cy="89" r="7" style="--n:49"/><circle cx="9" cy="109" r="7" style="--n:50"/><circle cx="29" cy="109" r="7" style="--n:51"/><circle cx="49" cy="109" r="7" style="--n:52"/><circle cx="69" cy="109" r="7" style="--n:53"/><circle cx="89" cy="109" r="7" style="--n:54"/><circle cx="109" cy="109" r="7" style="--n:55"/><circle cx="129" cy="109" r="7" style="--n:56"/><circle cx="149" cy="109" r="7" style="--n:57"/><circle cx="169" cy="109" r="7" style="--n:58"/><circle cx="189" cy="109" r="7" style="--n:59"/><circle cx="9" cy="129" r="7" style="--n:60"/><circle cx="29" cy="129" r="7" style="--n:61"/><circle cx="49" cy="129" r="7" style="--n:62"/><circle cx="69" cy="129" r="7" style="--n:63"/><circle cx="89" cy="129" r="7" style="--n:64"/><circle cx="109" cy="129" r="7" style="--n:65"/><circle cx="129" cy="129" r="7" style="--n:66"/><circle cx="149" cy="129" r="7" style="--n:67"/><circle cx="169" cy="129" r="7" style="--n:68"/><circle cx="189" cy="129" r="7" style="--n:69"/><circle cx="9" cy="149" r="7" style="--n:70"/><circle cx="29" cy="149" r="7" style="--n:71"/><circle cx="49" cy="149" r="7" style="--n:72"/><circle cx="69" cy="149" r="7" style="--n:73"/><circle cx="89" cy="149" r="7" style="--n:74"/><circle cx="109" cy="149" r="7" style="--n:75"/><circle cx="129" cy="149" r="7" style="--n:76"/><circle cx="149" cy="149" r="7" style="--n:77"/><circle cx="169" cy="149" r="7" style="--n:78"/><circle cx="189" cy="149" r="7" style="--n:79"/><circle cx="9" cy="169" r="7" style="--n:80"/><circle cx="29" cy="169" r="7" class="tom"/><circle cx="49" cy="169" r="7" class="tom"/><circle cx="69" cy="169" r="7" class="tom"/><circle cx="89" cy="169" r="7" class="tom"/><circle cx="109" cy="169" r="7" class="tom"/><circle cx="129" cy="169" r="7" class="tom"/><circle cx="149" cy="169" r="7" class="tom"/><circle cx="169" cy="169" r="7" class="tom"/><circle cx="189" cy="169" r="7" class="tom"/><circle cx="9" cy="189" r="7" class="tom"/><circle cx="29" cy="189" r="7" class="tom"/><circle cx="49" cy="189" r="7" class="tom"/><circle cx="69" cy="189" r="7" class="tom"/><circle cx="89" cy="189" r="7" class="tom"/><circle cx="109" cy="189" r="7" class="tom"/><circle cx="129" cy="189" r="7" class="tom"/><circle cx="149" cy="189" r="7" class="tom"/><circle cx="169" cy="189" r="7" class="tom"/><circle cx="189" cy="189" r="7" class="tom"/></svg><h3>Målinger hos lægen</h3><p>81 ud af 100 fundet</p></li>
+              </ol>
+            </div>
+            <figcaption>Hver prik er en person med type 2-&#8288;diabetes. De fyldte blev fundet af modellen.</figcaption>
+          </figure>
+        </section>
+
+        <section class="scene-del" id="forbehold">
+          <div class="tekst">
+            <h2>Forbehold</h2>
+            <p>Programmet giver et praj, ikke en diagnose.</p>
+          </div>
+          <ul class="mangler">
+              <li><h3>Nogle bliver overset</h3><p>Modellen overså 31 ud af 100 syge. En lav risiko er derfor ingen garanti.</p></li>
+              <li><h3>Nogle bliver bekymrede uden grund</h3><p>Ud af 100, der fik en advarsel, havde 36 ikke diabetes.</p></li>
+              <li><h3>Personerne er ikke rigtige patienter</h3><p>De er skabt ud fra statistik, og tallene bygger på amerikanske forhold. Programmet skal testes på rigtige danskere, før man kan stole på det.</p></li>
+          </ul>
+        </section>
+      </article>
+
+    <a class="omslag naeste" data-omslag="golf" href="golf.html">
+      <canvas aria-hidden="true"></canvas>
+      <div class="omslag-tekst">
+        <span>Næste projekt</span>
+        <h2>Golfboldens bane på&nbsp;video</h2>
+        <p>En model, der finder golfbolden i hvert billede af en video, så banen kan tegnes op ligesom på tv.</p>
+        <span class="videre">Se projektet <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+  </main>
+
+  <footer class="fod">
+    <p>Jonas Svirkær<br /><span>Diplomingeniørstuderende i AI, Aalborg Universitet</span></p>
+    <a href="index.html">Til forsiden</a>
+  </footer>
+
+  <script src="lys.js"></script>
+  <script src="omslag.js"></script>
+  <script src="scener.js"></script>
+  <script src="projekter.js"></script>
+</body>
+</html>

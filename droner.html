@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Et kamera, der opdager droner – Jonas Svirkær</title>
+  <meta name="description" content="Et system, der overvåger himlen omkring fx en lufthavn og giver vagten besked, når det får øje på en drone. Gruppeprojekt på 3. semester." />
+  <meta name="theme-color" content="#05060f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jonassvirkaer.dk/droner.html" />
+  <meta property="og:title" content="Et kamera, der opdager droner – Jonas Svirkær" />
+  <meta property="og:description" content="Et system, der overvåger himlen omkring fx en lufthavn og giver vagten besked, når det får øje på en drone. Gruppeprojekt på 3. semester." />
+  <meta property="og:image" content="https://jonassvirkaer.dk/Assets/jonas.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23101a4a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle' fill='white'%3EJS%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" href="Assets/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <a class="spring" href="#indhold">Spring til indhold</a>
+  <div class="lys" aria-hidden="true"></div>
+
+  <main id="indhold" class="side">
+      <article class="projekt">
+        <header class="omslag top" data-omslag="droner">
+          <canvas aria-hidden="true"></canvas>
+          <nav class="nav side-nav" aria-label="Projekter">
+            <a class="hjemad" href="index.html">Jonas Svirkær</a>
+            <a class="et" href="droner.html" aria-current="page">Droner</a>
+            <a class="et" href="stoej.html">Støj</a>
+            <a class="et" href="diabetes.html">Diabetes</a>
+            <a class="et" href="golf.html">Golf</a>
+            <a class="et" href="server.html">AI-&#8288;server</a>
+            <a class="alle" href="index.html#projekter">Alle projekter</a>
+          </nav>
+          <div class="omslag-tekst">
+            <h1>Et kamera, der opdager&nbsp;droner</h1>
+            <p>Systemet overvåger himlen omkring fx en lufthavn og giver vagten besked, når det får øje på en drone.</p>
+          </div>
+        </header>
+        <dl class="fakta">
+          <div><dt>Gruppeprojekt</dt><dd>3. semester, efteråret 2026</dd></div>
+          <div><dt>Lavet med</dt><dd>Python, RF-&#8288;DETR, YOLO11, TensorRT og NVIDIA Jetson</dd></div>
+        </dl>
+
+        <nav class="kapitelnav" aria-label="Projektets dele">
+          <a href="#problemet">Problemet</a>
+          <a href="#loesningen">Løsningen</a>
+          <a href="#resultatet">Resultatet</a>
+          <a href="#forbehold">Forbehold</a>
+        </nav>
+
+        <section class="scene-del" id="problemet">
+          <div class="tekst">
+            <h2>Problemet</h2>
+            <p>Droner dukker oftere og oftere op ved lufthavne og militære anlæg. Vilnius Lufthavn måtte lukke i næsten en time på grund af mistanke om en drone.</p>
+            <p>Radar overser dem let, for de er små og flyver lavt og langsomt. Et kamera kan hjælpe, men det skal opdage dronen, mens der stadig er tid til at reagere.</p>
+            <p>Vi regnede med ti sekunder. Så langt væk fylder dronen kun fem pixels på billedet.</p>
+          </div>
+          <figure>
+            <div class="ramme-felt">
+              <div class="simulator">
+                <canvas role="img" aria-label="Et stærkt forstørret udsnit af kamerabilledet, hvor dronen bliver mindre, jo længere væk den er"></canvas>
+                <label for="afstand">Flyt dronen nærmere eller væk</label>
+                <input type="range" id="afstand" min="25" max="300" step="5" value="210" />
+                <p aria-live="polite"><b id="sim-m">210 meter</b> væk er dronen <b id="sim-px">5 pixels</b> bred. Den er fremme om <b id="sim-s">10 sekunder</b>.</p>
+                <div class="valg"><button type="button" id="flyv" aria-pressed="false">Se den komme i rigtig tid</button></div>
+              </div>
+            </div>
+            <figcaption>Illustration, stærkt forstørret. Dronen er 28 cm bred og flyver omkring 75 km/t.</figcaption>
+          </figure>
+        </section>
+
+        <section class="scene-del" id="loesningen">
+          <div class="tekst">
+            <h2>Løsningen</h2>
+            <p>Ved siden af kameraet sidder en lille computer, som gennemgår fem billeder i sekundet.</p>
+            <p>Den deler hvert billede i 15 mindre udsnit. Hvis man i stedet skrumpede hele billedet, ville en lille drone næsten forsvinde.</p>
+            <p>Alt foregår ved kameraet, og kun beskeden bliver sendt videre. Derfor bliver systemet ved med at lede, selv om netforbindelsen ryger.</p>
+          </div>
+          <figure id="udsnit">
+            <div class="ramme-felt">
+              <canvas class="bred" role="img" aria-label="Animation: et billede af himlen deles i 15 udsnit. Udsnittet med dronen bliver forstørret, dronen får en ramme, og beskeden Drone fundet dukker op"></canvas>
+              <ol class="trin-nu"><li>Kameraet tager et billede</li><li>Billedet deles i 15 udsnit</li><li>Dronen er fundet, og vagten får besked</li></ol>
+            </div>
+            <figcaption>Illustration. Dronen er tegnet større, end den ser ud på lang afstand. I vores test gik der 1,43 sekunder, fra kameraet fik vist et billede, til beskeden kom frem.</figcaption>
+          </figure>
+        </section>
+
+        <section class="scene-del" id="resultatet">
+          <div class="tekst">
+            <h2>Resultatet</h2>
+            <p>Vi prøvede systemet på tre slags billeder, det ikke havde set under træningen.</p>
+            <p>Det klarede sig bedst på et helt nyt sted, hvor det fandt 8 ud af 10 droner. I de to andre test overså det de fleste små droner.</p>
+            <p>Vi trænede to modeller. RF-&#8288;DETR fandt flest droner i alle test, men gav også flere falske alarmer end YOLO11, som desuden var syv gange hurtigere.</p>
+          </div>
+          <figure id="proever">
+            <div class="ramme-felt">
+              <ol class="proever">
+                <li><canvas aria-hidden="true"></canvas><div>
+                  <h3>Et helt nyt sted</h3>
+                  <p>Syv optagelser fra samme sted, filmet med et fiskeøjeobjektiv. Modellen havde aldrig set hverken stedet eller objektivet.</p>
+                  <div class="soejler vis-ind"><p style="--v:80"><i></i><span><b>80&nbsp;%</b> af alle</span></p><p class="smaa" style="--v:55"><i></i><span><b>55&nbsp;%</b> af de små</span></p></div></div></li>
+                <li><canvas aria-hidden="true"></canvas><div>
+                  <h3>Nye klip af samme slags</h3>
+                  <p>Klip fra de billedsamlinger, modellen også er trænet på. Her er mange af dronerne små og langt væk.</p>
+                  <div class="soejler vis-ind"><p style="--v:53"><i></i><span><b>53&nbsp;%</b> af alle</span></p><p class="smaa" style="--v:15"><i></i><span><b>15&nbsp;%</b> af de små</span></p></div></div></li>
+                <li><canvas aria-hidden="true"></canvas><div>
+                  <h3>Computerskabt vejr</h3>
+                  <p>Klart vejr, regn, tåge og sne. Billederne er lavet på computer, fordi rigtige optagelser i dårligt vejr er sjældne.</p>
+                  <div class="soejler vis-ind"><p style="--v:36"><i></i><span><b>36&nbsp;%</b> af alle</span></p><p class="smaa" style="--v:13"><i></i><span><b>13&nbsp;%</b> af de små</span></p></div></div></li>
+              </ol>
+            </div>
+            <figcaption>Så mange af dronerne fandt RF-&#8288;DETR. De små er 5 til 15 pixels brede. Billederne til venstre er tegninger.</figcaption>
+          </figure>
+        </section>
+
+        <section class="scene-del">
+          <div class="tekst">
+            <h2>Ved den, når den tager&nbsp;fejl?</h2>
+            <p>Hver gang modellen finder noget, sætter den tal på, hvor sikker den er. Vi undersøgte, om tallet falder, når forholdene bliver svære, så systemet selv kan sige til.</p>
+            <p>Det gør det kun delvist. Modellen er som regel mindre sikker på sine forkerte fund, men den mærker ikke, når vejret skifter. I sne er den lige så sikker som ellers, selv om kun omkring hvert tredje fund er rigtigt.</p>
+            <p>Himlen er altså ikke nødvendigvis tom, bare fordi systemet er stille.</p>
+          </div>
+          <figure id="tvivl">
+            <div class="ramme-felt">
+              <canvas class="bred" role="img" aria-label="En drone på himlen i det vejr, der er valgt"></canvas>
+              <div class="valg" role="group" aria-label="Vælg vejr">
+                <button type="button" data-vejr="klart" aria-pressed="false">Klart</button>
+                <button type="button" data-vejr="regn" aria-pressed="false">Regn</button>
+                <button type="button" data-vejr="taage" aria-pressed="false">Tåge</button>
+                <button type="button" data-vejr="sne" aria-pressed="true">Sne</button>
+              </div>
+              <div class="maaler" aria-live="polite">
+                <p style="--v:62.1"><span>Så sikker er modellen</span><i></i><b>62,1&nbsp;%</b></p>
+                <p class="ret" style="--v:34.7"><span>Så tit har den ret</span><i></i><b>34,7&nbsp;%</b></p>
+              </div>
+            </div>
+            <figcaption>Gennemsnit for de computerskabte billeder med himmel som baggrund. På velkendte optagelser er modellen 61,6&nbsp;% sikker og har ret i 67,2&nbsp;% af sine fund.</figcaption>
+          </figure>
+        </section>
+
+        <section class="scene-del" id="forbehold">
+          <div class="tekst">
+            <h2>Forbehold</h2>
+            <p>Vi byggede en prototype. Den virker hele vejen fra kamera til besked, men den kan ikke passe på en lufthavn endnu.</p>
+          </div>
+          <ul class="mangler">
+              <li><h3>Objektivet ser for bredt</h3><p>Med det objektiv, vi havde, fylder dronen først fem pixels, når den er 46 meter væk. Så er den fremme om godt to sekunder.</p></li>
+              <li><h3>Fly narrer den</h3><p>Den slog falsk alarm på 62&nbsp;% af de billeder med fly, vi tjekkede. Fuglene narrede den ikke, men dem havde vi kun to videoer af.</p></li>
+              <li><h3>Vi manglede billeder af små droner</h3><p>Kun 11&nbsp;% af dronerne i træningsbillederne er under 15 pixels brede, og det er dem, der er vigtigst at finde.</p></li>
+          </ul>
+        </section>
+      </article>
+
+    <a class="omslag naeste" data-omslag="stoej" href="stoej.html">
+      <canvas aria-hidden="true"></canvas>
+      <div class="omslag-tekst">
+        <span>Næste projekt</span>
+        <h2>Støjfilter til høreapparater</h2>
+        <p>Et program, der genkender støjen omkring dig og skifter til det filter, der passer til den.</p>
+        <span class="videre">Se projektet <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+  </main>
+
+  <footer class="fod">
+    <p>Jonas Svirkær<br /><span>Diplomingeniørstuderende i AI, Aalborg Universitet</span></p>
+    <a href="index.html">Til forsiden</a>
+  </footer>
+
+  <script src="lys.js"></script>
+  <script src="omslag.js"></script>
+  <script src="scener.js"></script>
+  <script src="projekter.js"></script>
+</body>
+</html>
