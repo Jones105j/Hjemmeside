@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://jonassvirkaer.dk/Assets/jonas.png" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23101a4a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle' fill='white'%3EJS%3C/text%3E%3C/svg%3E" />
   <link rel="preload" href="Assets/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=777545c7" />
+  <link rel="stylesheet" href="style.css?v=db8afdd2" />
 </head>
 <body>
 
@@ -100,44 +100,46 @@
     </section>
 
     <section class="vej" id="vej">
-      <div class="vej-side">
-        <h2>Min vej hertil</h2>
-        <div class="vej-kort" aria-hidden="true"><canvas></canvas><span class="aarstal">2018</span></div>
-        <div class="tidslinje" aria-hidden="true">
-          <p>Uddannelse</p>
-          <div class="spor"><i data-fra="2018" data-til="2021" data-trin="0"></i><i data-fra="2025" data-til="2029" data-trin="4"></i></div>
-          <p>Arbejde</p>
-          <div class="spor"><i data-fra="2021" data-til="2022" data-trin="1"></i><i data-fra="2022" data-til="2025" data-trin="2"></i><i data-fra="2025" data-trin="3"></i></div>
-          <div class="akse"><span data-ved="2018">2018</span><span data-ved="2021">2021</span><span data-ved="2025">2025</span><span data-ved="nu" class="idag">I dag</span><span data-ved="2029">2029</span></div>
+      <div class="vej-fast">
+        <div class="vej-side">
+          <h2>Min vej hertil</h2>
+          <div class="vej-kort" aria-hidden="true"><canvas></canvas><span class="aarstal">2018</span></div>
+          <div class="tidslinje" aria-hidden="true">
+            <p>Uddannelse</p>
+            <div class="spor"><i data-fra="2018" data-til="2021" data-trin="0"></i><i data-fra="2025" data-til="2029" data-trin="4"></i></div>
+            <p>Arbejde</p>
+            <div class="spor"><i data-fra="2021" data-til="2022" data-trin="1"></i><i data-fra="2022" data-til="2025" data-trin="2"></i><i data-fra="2025" data-trin="3"></i></div>
+            <div class="akse"><span data-ved="2018">2018</span><span data-ved="2021">2021</span><span data-ved="2025">2025</span><span data-ved="nu" class="idag">I dag</span><span data-ved="2029">2029</span></div>
+          </div>
         </div>
+        <ol class="trin-liste">
+          <li class="trin" data-aar="2018">
+            <p class="trin-meta">2018–2021</p>
+            <h3>HTX, Hjørring Tekniske Gymnasium</h3>
+            <p>Teknisk studentereksamen med vægt på teknologi og naturvidenskab.</p>
+          </li>
+          <li class="trin" data-aar="2021">
+            <p class="trin-meta">2021–2022</p>
+            <h3>McDonald’s Hjørring</h3>
+            <p>Jeg lærte at samarbejde med mine kolleger om at give kunderne god service, også når vi havde travlt.</p>
+          </li>
+          <li class="trin" data-aar="2022">
+            <p class="trin-meta">2022–2025</p>
+            <h3>Sparekassen&nbsp;Danmark, Kundeservice</h3>
+            <p>Jeg hjalp kunder og kolleger med IT, stod for oplæring af kolleger og indberettede systemfejl til datacentralen NBS.</p>
+          </li>
+          <li class="trin" data-aar="2025">
+            <p class="trin-meta">2025–nu</p>
+            <h3>Sparekassen&nbsp;Danmark, AI&nbsp;&amp;&nbsp;M365</h3>
+            <p>Som studiemedhjælper arbejder jeg med at indføre AI-&#8288;løsninger på Microsofts platform.</p>
+          </li>
+          <li class="trin" data-aar="2025">
+            <p class="trin-meta">2025–2029</p>
+            <h3>Diplomingeniør, Aalborg Universitet</h3>
+            <p>På uddannelsen Design og Anvendelse af Kunstig Intelligens udvikler jeg AI-&#8288;løsninger i Python.</p>
+          </li>
+        </ol>
       </div>
-      <ol class="trin-liste">
-        <li class="trin" data-aar="2018">
-          <p class="trin-meta">2018–2021</p>
-          <h3>HTX, Hjørring Tekniske Gymnasium</h3>
-          <p>Teknisk studentereksamen med vægt på teknologi og naturvidenskab.</p>
-        </li>
-        <li class="trin" data-aar="2021">
-          <p class="trin-meta">2021–2022</p>
-          <h3>McDonald’s Hjørring</h3>
-          <p>Jeg lærte at samarbejde med mine kolleger om at give kunderne god service, også når vi havde travlt.</p>
-        </li>
-        <li class="trin" data-aar="2022">
-          <p class="trin-meta">2022–2025</p>
-          <h3>Sparekassen&nbsp;Danmark, Kundeservice</h3>
-          <p>Jeg hjalp kunder og kolleger med IT, stod for oplæring af kolleger og indberettede systemfejl til datacentralen NBS.</p>
-        </li>
-        <li class="trin" data-aar="2025">
-          <p class="trin-meta">2025–nu</p>
-          <h3>Sparekassen&nbsp;Danmark, AI&nbsp;&amp;&nbsp;M365</h3>
-          <p>Som studiemedhjælper arbejder jeg med at indføre AI-&#8288;løsninger på Microsofts platform.</p>
-        </li>
-        <li class="trin" data-aar="2025">
-          <p class="trin-meta">2025–2029</p>
-          <h3>Diplomingeniør, Aalborg Universitet</h3>
-          <p>På uddannelsen Design og Anvendelse af Kunstig Intelligens udvikler jeg AI-&#8288;løsninger i Python.</p>
-        </li>
-      </ol>
     </section>
 
     <section class="uddannelse" id="uddannelse">
@@ -246,7 +248,7 @@
   <script src="lys.js?v=e4840e0e"></script>
   <script src="omslag.js?v=81ebfd2c"></script>
   <script src="studie.js?v=bb8666b7"></script>
-  <script src="vej.js?v=82372c74"></script>
+  <script src="vej.js?v=3acc5054"></script>
   <script src="script.js?v=3eda21f8"></script>
 </body>
 </html>

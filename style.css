@@ -128,6 +128,7 @@ a.omslag:hover svg, a.omslag:focus-visible svg { background: #fff; color: var(--
 
 /* ── Min vej hertil: tegningen bliver stående, mens man ruller gennem trinene ── */
 .vej { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4.6fr); gap: 0 clamp(40px, 6vw, 96px); padding: calc(var(--luft) - 54px) var(--kant) 0; }
+.vej-fast { display: contents; }
 .vej-side { position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; justify-content: center; gap: clamp(18px, 3vh, 30px); height: min(100vh, 900px); padding: 78px 0 24px; }
 .vej-side h2 { font-size: clamp(2.4rem, min(5vw, 9vh), 4.6rem); }
 .vej-kort { position: relative; width: 100%; aspect-ratio: 8 / 5.1; max-height: max(200px, calc(min(100vh, 900px) - 290px)); overflow: hidden; border-radius: 20px; background: #2a0b35; }
@@ -139,16 +140,15 @@ a.omslag:hover svg, a.omslag:focus-visible svg { background: #fff; color: var(--
 .spor::before { content: ""; position: absolute; inset: 5.5px 0 auto; height: 1px; background: var(--streg); }
 .spor i { position: absolute; top: 0; height: 12px; border-right: 3px solid var(--nat); border-radius: 6px; background: linear-gradient(to right, #7d74a8 var(--naaet, 100%), #2d2b4c 0); transition: filter .4s; }
 .spor .her { background: linear-gradient(to right, var(--tekst) var(--naaet, 100%), #6a6886 0); }
-.akse { position: relative; grid-column: 2; height: 1.3em; }
-.akse span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-.akse span:first-child { transform: none; }
-.akse span:last-child { transform: translateX(-100%); }
-.akse .idag { color: var(--tekst); }
-.akse .idag::before { content: ""; position: absolute; left: 50%; bottom: 1.45em; width: 2px; height: 44px; margin-left: -1px; border-radius: 1px; background: var(--blaa); }
+.tidslinje .akse { position: relative; grid-column: 2; height: 1.3em; }
+.tidslinje .akse span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.tidslinje .akse span:first-child { transform: none; }
+.tidslinje .akse span:last-child { transform: translateX(-100%); }
+.tidslinje .akse .idag { color: var(--tekst); }
+.tidslinje .akse .idag::before { content: ""; position: absolute; left: 50%; bottom: 1.45em; width: 2px; height: 44px; margin-left: -1px; border-radius: 1px; background: var(--blaa); }
 
 .trin-liste { padding: 27vh 0 24vh; }
 .trin { display: flex; flex-direction: column; justify-content: center; min-height: 46vh; padding: 28px 0; transition: opacity .5s; }
-.trin canvas { display: none; }
 .levende .trin:not(.her) { opacity: .5; }
 .trin h3 { margin: 8px 0 12px; font-size: clamp(1.7rem, 2.7vw, 2.4rem); line-height: 1.14; letter-spacing: -.03em; }
 .trin > p:last-child { max-width: 40ch; color: #d3d2e2; font-size: 1.12rem; line-height: 1.55; }
@@ -421,20 +421,35 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
   .hero { height: auto; min-height: calc(100svh - 24px); }
 }
 
-/* Uden plads til to spalter får hvert trin sin egen tegning */
+/* Min vej hertil på mobil: tegning, tidslinje og tekst bliver stående, og alle tre skifter, mens man ruller */
+@media (max-width: 860px), (max-height: 520px) {
+  .vej { --titelhoejde: 4.2rem; --tidshoejde: 112px; --teksthoejde: 15.5rem; --korthoejde: clamp(110px, calc(100svh - 62px - var(--tidshoejde) - var(--teksthoejde)), 56vw); display: block; padding-top: var(--luft); }
+  .vej-side { position: static; display: block; height: auto; padding: 0; }
+  .vej-side h2 { height: var(--titelhoejde); font-size: 2.4rem; }
+  .vej-kort { height: var(--korthoejde); max-height: none; aspect-ratio: auto; border-radius: 16px; }
+  .aarstal { right: 14px; bottom: 1px; font-size: min(1.7rem, var(--korthoejde) * .15); font-weight: 400; letter-spacing: -.04em; }
+  .tidslinje { grid-template-columns: 4.8rem minmax(0, 1fr); gap: 8px; align-content: start; height: var(--tidshoejde); padding-top: 32px; font-size: .88rem; }
+  .tidslinje .akse { font-size: .8rem; }
+  .tidslinje .akse span:first-child { transform: translateX(-50%); }
+  .tidslinje .akse .idag { top: -70px; }
+  .tidslinje .akse .idag::before { top: 19px; bottom: auto; height: 42px; }
+  .trin-liste { padding: 0; }
+  .trin { min-height: 0; padding: 0 0 28px; }
+  .levende .vej-fast { display: block; position: sticky; top: calc(62px - var(--titelhoejde)); }
+  .levende::after { content: ""; display: block; height: calc(4 * max(60svh, 280px)); }
+  .levende .trin-liste { display: grid; min-height: var(--teksthoejde); padding-top: 14px; }
+  .levende .trin { grid-area: 1 / 1; justify-content: flex-start; padding: 0; transition: opacity .3s .1s; }
+  .levende .trin:not(.her) { opacity: 0; transition: opacity .14s; }
+}
+/* Telefonen på siden: teksten står til højre for tegningen */
+@media (max-height: 520px) and (min-width: 561px) {
+  .vej { --teksthoejde: 8px; }
+  .levende .vej-fast { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .levende .trin-liste { padding-top: calc(var(--titelhoejde) + 14px); }
+  .trin h3 { font-size: 1.5rem; }
+  .trin > p:last-child { font-size: 1.05rem; line-height: 1.5; }
+}
 @media (max-width: 860px) {
-  .vej { display: block; padding-top: var(--luft); }
-  .vej-side { position: static; height: auto; padding: 0; }
-  .vej-kort { display: none; }
-  .tidslinje { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .tidslinje p { height: 18px; }
-  .akse { grid-column: 1; }
-  .akse .idag { top: -84px; }
-  .akse .idag::before { top: 22px; bottom: auto; height: 60px; }
-  .trin-liste { display: grid; gap: 56px; padding: 48px 0 0; }
-  .trin { min-height: 0; padding: 0; }
-  .trin canvas { display: block; width: 100%; aspect-ratio: 16 / 9.4; margin-bottom: 20px; border-radius: 16px; }
-  .levende .trin:not(.her) { opacity: 1; }
   .fod { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fod p { grid-column: 1 / -1; }
 }

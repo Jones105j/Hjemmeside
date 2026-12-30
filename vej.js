@@ -206,11 +206,14 @@
 
   /* Scenen spiller nogle sekunder, når trinnet bliver aktivt, og falder så til ro ligesom omslagene */
   const SPIL = 7, HVILE = 1.9;
-  const spiller = (canvas, dybde) => {
+  // Samme betingelse som i style.css: her står tegning, tidslinje og tekst fast sammen
+  const lille = matchMedia("(max-width: 860px), (max-height: 520px)");
+  const spiller = (canvas) => {
     let flade = tilpas(canvas), nr = 0, foer = -1, skift = 1, retning = 1, t = HVILE, tFoer = t, tilbage = roligt ? 0 : SPIL, fart = 1, synlig = false, koerer = false, sidst = 0;
     const tegn = () => {
       const { ctx, w, h } = flade;
       if (!w) return;
+      const dybde = lille.matches ? 470 : 540;
       const midtvejs = foer >= 0 && skift < 1;
       tegnScene(ctx, w, h, midtvejs ? foer : nr, midtvejs ? tFoer : t, dybde);
       if (!midtvejs) return;
@@ -252,16 +255,8 @@
     };
   };
 
-  const liste = document.querySelector(".trin-liste"), trin = [...liste.children], tal = document.querySelector(".aarstal");
-  const visScene = spiller(document.querySelector(".vej-kort canvas"), 540);
-  // På små skærme har hvert trin sin egen tegning
-  trin.forEach((li, i) => {
-    const canvas = document.createElement("canvas");
-    canvas.setAttribute("aria-hidden", "true");
-    li.prepend(canvas);
-    const vis = spiller(canvas, 450);
-    if (i) vis(i);
-  });
+  const vej = document.querySelector(".vej"), fast = vej.querySelector(".vej-fast"), titel = vej.querySelector("h2"), trin = [...vej.querySelectorAll(".trin")], tal = vej.querySelector(".aarstal");
+  const visScene = spiller(vej.querySelector("canvas"));
 
   /* Tidslinjen: hver bjælke går fra det ene årstal til det andet, og stregen er i dag */
   const START = 2018, SLUT = 2029, nu = new Date(), idag = Math.min(SLUT, nu.getFullYear() + (nu - new Date(nu.getFullYear(), 0, 1)) / 31557600000);
@@ -287,10 +282,22 @@
       tal.textContent = vist;
     }, 90);
   };
-  const opdater = () => {
+  // På pc vælges det trin, der er tættest på skærmens midte
+  const midterst = () => {
     const midt = innerHeight * .5;
     const afstand = (li) => { const r = li.getBoundingClientRect(); return Math.abs((r.top + r.bottom) / 2 - midt); };
-    const her = trin.reduce((a, b, i) => (afstand(b) < afstand(trin[a]) ? i : a), 0);
+    return trin.reduce((a, b, i) => (afstand(b) < afstand(trin[a]) ? i : a), 0);
+  };
+  // På mobil står det hele stille, og trinnet findes ud fra, hvor langt man har rullet imens
+  const rullet = () => {
+    const v = vej.getBoundingClientRect(), f = fast.getBoundingClientRect(), h = titel.getBoundingClientRect(), top = parseFloat(getComputedStyle(vej).paddingTop);
+    const sted = Math.min(1, Math.max(0, (f.top - v.top - top) / (v.height - top - f.height))) * (trin.length - 1);
+    if (!roligt) trin.forEach((li, i) => { li.style.translate = `0 ${Math.max(-1, Math.min(1, i - sted)) * 24}px`; });
+    titel.style.opacity = Math.min(1, Math.max(0, (h.bottom - 54) / h.height));
+    return Math.round(sted);
+  };
+  const opdater = () => {
+    const her = lille.matches ? rullet() : midterst();
     if (her === aktiv) return;
     aktiv = her;
     trin.forEach((li, i) => li.classList.toggle("her", i === her));
@@ -298,8 +305,9 @@
     visScene(her);
     if (+trin[her].dataset.aar !== maal) taelTil(+trin[her].dataset.aar);
   };
-  liste.classList.add("levende");
+  vej.classList.add("levende");
   addEventListener("scroll", opdater, { passive: true });
   addEventListener("resize", opdater);
+  lille.addEventListener("change", () => { trin.forEach((li) => { li.style.translate = ""; }); titel.style.opacity = ""; opdater(); });
   opdater();
 }
