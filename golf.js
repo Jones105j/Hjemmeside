@@ -135,11 +135,11 @@ const faerdig = (ctx) => { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlp
 {
   const figur = document.querySelector("#fejl"), canvas = figur.querySelector("canvas"), knapper = [...figur.querySelectorAll("[data-model]")];
   const modeller = [
-    { fejl: 158.8, taet: 8.9, om: "Lærte alt fra bunden, kun ud fra vores egne billeder." },
-    { fejl: 109.2, taet: 22.6, om: "Havde i forvejen lært at genkende ting på almindelige billeder." },
-    { fejl: 145.4, taet: 3.1, om: "Skulle huske groft, hvor på billedet den så noget. Det gjorde den dårligere." },
-    { fejl: 17.2, taet: 93.2, om: "Giver hvert felt i billedet en score og peger på det sted, der ligner bolden mest." },
-    { fejl: 3.4, taet: 98.1, om: "Gør det samme, men ser også på omgivelserne, før den peger." },
+    { fejl: 158.8, taet: 8.9, om: "Vi trænede modellen fra bunden på vores egne billeder." },
+    { fejl: 109.2, taet: 22.6, om: "Modellen var i forvejen trænet til at genkende motiver på andre billeder." },
+    { fejl: 145.4, taet: 3.1, om: "Vi bevarede flere oplysninger om placeringen i billedet, men afvigelsen steg." },
+    { fejl: 17.2, taet: 93.2, om: "Modellen beregner boldens position ud fra de enkelte felters score." },
+    { fejl: 3.4, taet: 98.1, om: "Modellen inddrager også et større område omkring bolden i beregningen." },
   ];
   const tal = (x) => x.toFixed(1).replace(".", ",");
   let flade = tilpas(canvas), nr = 0, fra = modeller[0].fejl, r = fra, start = 0, ur = 0, set;

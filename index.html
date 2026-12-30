@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://jonassvirkaer.dk/Assets/jonas.png" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23101a4a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle' fill='white'%3EJS%3C/text%3E%3C/svg%3E" />
   <link rel="preload" href="Assets/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=a8ffa632" />
+  <link rel="stylesheet" href="style.css?v=777545c7" />
 </head>
 <body>
 
@@ -26,18 +26,19 @@
     <img src="Assets/jonas-forgrund.webp" width="1269" height="1240" alt="" />
     <canvas class="foran" aria-hidden="true"></canvas>
     <nav class="nav" aria-label="Sektioner">
+      <a class="hjemad" href="#top">Jonas Svirkær</a>
       <a href="#projekter">Projekter</a>
       <a href="#vej">Min vej</a>
       <a href="#uddannelse">Uddannelse</a>
     </nav>
     <div class="hero-tekst">
       <h1>Jonas Svirkær</h1>
-      <p>Jeg læser til diplomingeniør i kunstig intelligens på Aalborg Universitet og er med til at tage AI i brug i Sparekassen&nbsp;Danmark.</p>
+      <p>Jeg læser til diplomingeniør i kunstig intelligens på Aalborg Universitet og arbejder med AI i Sparekassen&nbsp;Danmark.</p>
       <a class="knap" href="#projekter">Se mine projekter</a>
       <div class="akter">
         <a href="droner.html">Droner</a>
         <a href="stoej.html">Støj</a>
-        <a href="diabetes.html">Diabetes</a>
+        <a href="golf.html">Golf</a>
         <button type="button" hidden>Pause</button>
       </div>
     </div>
@@ -47,48 +48,51 @@
 
     <section class="projekter" id="projekter">
       <h2>Projekter</h2>
-      <p class="under">Tre semesterprojekter og to miniprojekter, jeg har lavet i grupper på studiet.</p>
+      <p class="under">Her er tre semesterprojekter og to miniprojekter, som jeg har udviklet sammen med mine medstuderende.</p>
 
       <ol class="udvalg">
         <li><a class="omslag" data-omslag="droner" href="droner.html">
           <canvas aria-hidden="true"></canvas>
           <div class="omslag-tekst">
+            <span>3. semester</span>
             <h3>Et kamera, der opdager&nbsp;droner</h3>
-            <p>Det overvåger himlen omkring fx en lufthavn og giver vagten besked.</p>
+            <p>Systemet advarer vagten, når kameraet registrerer en drone.</p>
             <span class="videre">Se projektet <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
           </div>
         </a></li>
         <li><a class="omslag" data-omslag="stoej" href="stoej.html">
           <canvas aria-hidden="true"></canvas>
           <div class="omslag-tekst">
+            <span>2. semester</span>
             <h3>Støjfilter til høreapparater</h3>
-            <p>Et program, der genkender støjen omkring dig og skifter til det rigtige filter.</p>
+            <p>Programmet genkender fem typer støj og vælger automatisk et filter.</p>
             <span class="videre">Se projektet <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
           </div>
         </a></li>
-        <li><a class="omslag" data-omslag="diabetes" href="diabetes.html">
+        <li><a class="omslag" data-omslag="golf" href="golf.html">
           <canvas aria-hidden="true"></canvas>
           <div class="omslag-tekst">
-            <h3>Diabetestjek derhjemme</h3>
-            <p>Ni spørgsmål, man kan svare på uden en blodprøve, og en vurdering af risikoen.</p>
-            <span class="videre">Se projektet <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
-          </div>
-        </a></li>
-        <li class="mini"><a class="omslag" data-omslag="golf" href="golf.html">
-          <canvas aria-hidden="true"></canvas>
-          <div class="omslag-tekst">
-            <span>Miniprojekt</span>
+            <span>Miniprojekt, 3. semester</span>
             <h3>Golfboldens bane på&nbsp;video</h3>
-            <p>En model, der finder bolden i hvert billede, så banen kan tegnes op som på tv.</p>
+            <p>Modellen følger golfbolden billede for billede, så man kan se dens bane.</p>
+            <span class="videre">Se projektet <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a></li>
+        <li class="mini"><a class="omslag" data-omslag="diabetes" href="diabetes.html">
+          <canvas aria-hidden="true"></canvas>
+          <div class="omslag-tekst">
+            <span>1. semester</span>
+            <h3>Diabetestjek derhjemme</h3>
+            <p>Ni svar om helbred og livsstil danner grundlag for en risikovurdering.</p>
             <span class="videre">Se projektet <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
           </div>
         </a></li>
         <li class="mini"><a class="omslag" data-omslag="server" href="server.html">
           <canvas aria-hidden="true"></canvas>
           <div class="omslag-tekst">
-            <span>Miniprojekt</span>
+            <span>Miniprojekt, 3. semester</span>
             <h3>AI på vores egen&nbsp;server</h3>
-            <p>Send et billede eller et spørgsmål, og få svar fra to modeller på en anden computer.</p>
+            <p>Én model analyserer billeder, og en anden besvarer spørgsmål.</p>
             <span class="videre">Se projektet <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
           </div>
         </a></li>
@@ -98,7 +102,14 @@
     <section class="vej" id="vej">
       <div class="vej-side">
         <h2>Min vej hertil</h2>
-        <div class="aarstal" aria-hidden="true">2018</div>
+        <div class="vej-kort" aria-hidden="true"><canvas></canvas><span class="aarstal">2018</span></div>
+        <div class="tidslinje" aria-hidden="true">
+          <p>Uddannelse</p>
+          <div class="spor"><i data-fra="2018" data-til="2021" data-trin="0"></i><i data-fra="2025" data-til="2029" data-trin="4"></i></div>
+          <p>Arbejde</p>
+          <div class="spor"><i data-fra="2021" data-til="2022" data-trin="1"></i><i data-fra="2022" data-til="2025" data-trin="2"></i><i data-fra="2025" data-trin="3"></i></div>
+          <div class="akse"><span data-ved="2018">2018</span><span data-ved="2021">2021</span><span data-ved="2025">2025</span><span data-ved="nu" class="idag">I dag</span><span data-ved="2029">2029</span></div>
+        </div>
       </div>
       <ol class="trin-liste">
         <li class="trin" data-aar="2018">
@@ -109,29 +120,29 @@
         <li class="trin" data-aar="2021">
           <p class="trin-meta">2021–2022</p>
           <h3>McDonald’s Hjørring</h3>
-          <p>Højt tempo og pres på, med fokus på godt samarbejde og glade kunder.</p>
+          <p>Jeg lærte at samarbejde med mine kolleger om at give kunderne god service, også når vi havde travlt.</p>
         </li>
         <li class="trin" data-aar="2022">
           <p class="trin-meta">2022–2025</p>
           <h3>Sparekassen&nbsp;Danmark, Kundeservice</h3>
-          <p>Jeg hjalp med IT, lærte kolleger op og holdt kontakten til datacentralen NBS.</p>
+          <p>Jeg hjalp kunder og kolleger med IT, stod for oplæring af kolleger og indberettede systemfejl til datacentralen NBS.</p>
         </li>
         <li class="trin" data-aar="2025">
           <p class="trin-meta">2025–nu</p>
           <h3>Sparekassen&nbsp;Danmark, AI&nbsp;&amp;&nbsp;M365</h3>
-          <p>Som studiemedhjælper er jeg med til at tage AI-&#8288;løsninger i brug på Microsoft-&#8288;platformen.</p>
+          <p>Som studiemedhjælper arbejder jeg med at indføre AI-&#8288;løsninger på Microsofts platform.</p>
         </li>
         <li class="trin" data-aar="2025">
           <p class="trin-meta">2025–2029</p>
           <h3>Diplomingeniør, Aalborg Universitet</h3>
-          <p>Design og Anvendelse af Kunstig Intelligens. Her bygger jeg AI-&#8288;løsninger i Python.</p>
+          <p>På uddannelsen Design og Anvendelse af Kunstig Intelligens udvikler jeg AI-&#8288;løsninger i Python.</p>
         </li>
       </ol>
     </section>
 
     <section class="uddannelse" id="uddannelse">
       <h2>Diplomingeniør i AI</h2>
-      <p class="under">Syv semestre fra de første modeller til arbejde i virksomheder. Klik på et semester for at se, hvad det handler om.</p>
+      <p class="under">Uddannelsen strækker sig over syv semestre. Vælg et semester for at læse om det faglige indhold og projekterne.</p>
 
       <!-- data-start styrer automatisk, hvor langt ringen er nået -->
       <ol class="ring">
@@ -140,8 +151,10 @@
           <div class="sem-panel" id="sem-1">
             <div class="sem-hoved"><span>1. semester</span><h3>Grundlæggende kunstig intelligens</h3></div>
             <div class="sem-tekst">
-              <p>Vi lærer at programmere, bygger de første AI-&#8288;modeller og finder ud af at styre et stort projekt.</p>
-              <p class="sem-projekt">Projekt: <a href="diabetes.html">Diabetestjek derhjemme</a></p>
+              <p>Vi lærer at programmere, træner vores første AI-&#8288;modeller og planlægger et større projekt i fællesskab.</p>
+              <ul class="sem-kort">
+                <li><a class="omslag" data-omslag="diabetes" href="diabetes.html"><canvas aria-hidden="true"></canvas><span class="omslag-tekst"><span>Projekt</span><b>Diabetestjek derhjemme</b></span></a></li>
+              </ul>
             </div>
           </div>
         </li>
@@ -150,18 +163,24 @@
           <div class="sem-panel" id="sem-2">
             <div class="sem-hoved"><span>2. semester</span><h3>Produkter med kunstig intelligens</h3></div>
             <div class="sem-tekst">
-              <p>Metoderne bliver sværere, og data kommer i centrum: Hvordan samler man dem bedst ind, og hvordan passer man på dem?</p>
-              <p class="sem-projekt">Projekt: <a href="stoej.html">Støjfilter til høreapparater</a></p>
+              <p>Vi arbejder med mere avancerede metoder og lærer at indsamle og beskytte de data, vi bruger i vores AI-&#8288;løsninger.</p>
+              <ul class="sem-kort">
+                <li><a class="omslag" data-omslag="stoej" href="stoej.html"><canvas aria-hidden="true"></canvas><span class="omslag-tekst"><span>Projekt</span><b>Støjfilter til høreapparater</b></span></a></li>
+              </ul>
             </div>
           </div>
         </li>
         <li class="sem" data-start="2026-09" style="--i:2">
-          <button type="button" aria-controls="sem-3"><span class="nr">3</span><span class="navn">AI implementeret</span></button>
+          <button type="button" aria-controls="sem-3"><span class="nr">3</span><span class="navn">AI i praksis</span></button>
           <div class="sem-panel" id="sem-3">
-            <div class="sem-hoved"><span>3. semester</span><h3>Kunstig intelligens implementeret</h3></div>
+            <div class="sem-hoved"><span>3. semester</span><h3>Implementering af kunstig intelligens</h3></div>
             <div class="sem-tekst">
-              <p>Nu skal AI ud at køre, enten i skyen eller direkte på brugerens egen enhed. Vi begynder også på deep learning.</p>
-              <p class="sem-projekt">Projekt: <a href="droner.html">Et kamera, der opdager droner</a><br />Miniprojekter: <a href="golf.html">Golf</a> og <a href="server.html">AI-&#8288;server</a></p>
+              <p>Vi lærer at sætte AI-&#8288;modeller i drift i skyen eller på brugerens egen enhed. Vi arbejder også med deep learning.</p>
+              <ul class="sem-kort">
+                <li><a class="omslag" data-omslag="droner" href="droner.html"><canvas aria-hidden="true"></canvas><span class="omslag-tekst"><span>Projekt</span><b>Et kamera, der opdager&nbsp;droner</b></span></a></li>
+                <li><a class="omslag" data-omslag="golf" href="golf.html"><canvas aria-hidden="true"></canvas><span class="omslag-tekst"><span>Miniprojekt</span><b>Golfboldens bane på&nbsp;video</b></span></a></li>
+                <li><a class="omslag" data-omslag="server" href="server.html"><canvas aria-hidden="true"></canvas><span class="omslag-tekst"><span>Miniprojekt</span><b>AI på vores egen&nbsp;server</b></span></a></li>
+              </ul>
             </div>
           </div>
         </li>
@@ -170,7 +189,7 @@
           <div class="sem-panel" id="sem-4">
             <div class="sem-hoved"><span>4. semester</span><h3>Kunstig intelligens over tid</h3></div>
             <div class="sem-tekst">
-              <p>Verden ændrer sig, og det gør data også. Hvordan holder man en AI ved lige, når det, den har lært, bliver forældet?</p>
+              <p>Vi undersøger, hvordan vi kan vedligeholde en AI-&#8288;model, når nye data adskiller sig fra dem, modellen er trænet på.</p>
             </div>
           </div>
         </li>
@@ -179,7 +198,7 @@
           <div class="sem-panel" id="sem-5">
             <div class="sem-hoved"><span>5. semester</span><h3>Kunstig intelligens i virksomheder og organisationer</h3></div>
             <div class="sem-tekst">
-              <p>Hvordan bliver AI til noget brugbart i etablerede virksomheder og startups?</p>
+              <p>Vi undersøger, hvordan nystartede og etablerede virksomheder kan bruge AI til at løse konkrete opgaver.</p>
             </div>
           </div>
         </li>
@@ -188,7 +207,7 @@
           <div class="sem-panel" id="sem-6">
             <div class="sem-hoved"><span>6. semester</span><h3>Praktik</h3></div>
             <div class="sem-tekst">
-              <p>Et semester ude i en virksomhed med konkrete AI-&#8288;projekter, som rigtige brugere venter på.</p>
+              <p>I praktikken arbejder jeg med AI-&#8288;projekter, der tager udgangspunkt i behov hos virksomheden og dens brugere.</p>
             </div>
           </div>
         </li>
@@ -197,7 +216,7 @@
           <div class="sem-panel" id="sem-7">
             <div class="sem-hoved"><span>7. semester</span><h3>Bachelorprojekt</h3></div>
             <div class="sem-tekst">
-              <p>Det store afsluttende projekt om et AI-&#8288;emne, man selv vælger, og to valgfag ved siden af.</p>
+              <p>Jeg afslutter uddannelsen med to valgfag og et bachelorprojekt om et selvvalgt emne inden for kunstig intelligens.</p>
             </div>
           </div>
         </li>
@@ -206,13 +225,28 @@
   </main>
 
   <footer class="fod">
-    <p>Jonas Svirkær<br /><span>Diplomingeniørstuderende i AI, Aalborg</span></p>
-    <a href="#top">Til toppen</a>
+    <p>Jonas Svirkær<br /><span>Diplomingeniørstuderende i AI, Aalborg Universitet</span></p>
+    <nav aria-label="Alle projekter">
+      <h2>Projekter</h2>
+      <a href="droner.html">Droner</a>
+      <a href="stoej.html">Støj</a>
+      <a href="golf.html">Golf</a>
+      <a href="diabetes.html">Diabetes</a>
+      <a href="server.html">AI-&#8288;server</a>
+    </nav>
+    <nav aria-label="Forsiden">
+      <h2>Forsiden</h2>
+      <a href="#projekter">Alle projekter</a>
+      <a href="#vej">Min vej</a>
+      <a href="#uddannelse">Uddannelse</a>
+    </nav>
+    <a class="op" href="#top">Til toppen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg></a>
   </footer>
 
   <script src="lys.js?v=e4840e0e"></script>
   <script src="omslag.js?v=81ebfd2c"></script>
-  <script src="studie.js?v=33979805"></script>
-  <script src="script.js?v=b5ce2af7"></script>
+  <script src="studie.js?v=bb8666b7"></script>
+  <script src="vej.js?v=82372c74"></script>
+  <script src="script.js?v=3eda21f8"></script>
 </body>
 </html>

@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Støjfilter til høreapparater – Jonas Svirkær</title>
-  <meta name="description" content="Et program, der genkender støjen omkring dig og skifter til det filter, der passer til den. Gruppeprojekt på 2. semester." />
+  <meta name="description" content="Programmet genkender fem typer baggrundsstøj og vælger automatisk et filter, der dæmper støjen. Gruppeprojekt på 2. semester." />
   <meta name="theme-color" content="#05060f" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jonassvirkaer.dk/stoej.html" />
   <meta property="og:title" content="Støjfilter til høreapparater – Jonas Svirkær" />
-  <meta property="og:description" content="Et program, der genkender støjen omkring dig og skifter til det filter, der passer til den. Gruppeprojekt på 2. semester." />
+  <meta property="og:description" content="Programmet genkender fem typer baggrundsstøj og vælger automatisk et filter, der dæmper støjen. Gruppeprojekt på 2. semester." />
   <meta property="og:image" content="https://jonassvirkaer.dk/Assets/jonas.png" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23101a4a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle' fill='white'%3EJS%3C/text%3E%3C/svg%3E" />
   <link rel="preload" href="Assets/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=a8ffa632" />
+  <link rel="stylesheet" href="style.css?v=777545c7" />
 </head>
 <body>
 
@@ -35,12 +35,12 @@
           </nav>
           <div class="omslag-tekst">
             <h1>Støjfilter til høreapparater</h1>
-            <p>Et program, der genkender støjen omkring dig og skifter til det filter, der passer til den.</p>
+            <p>Programmet genkender fem typer baggrundsstøj og vælger automatisk et filter, der dæmper støjen.</p>
           </div>
         </header>
         <dl class="fakta">
-          <div><dt>Gruppeprojekt</dt><dd>2. semester, 2026, med GN Group som case</dd></div>
-          <div><dt>Lavet med</dt><dd>Python, scikit-&#8288;learn, librosa og XGBoost</dd></div>
+          <div><dt>Gruppeprojekt</dt><dd>2. semester, 2026 · GN Group som case</dd></div>
+          <div><dt>Teknologier</dt><dd>Python, scikit-&#8288;learn, librosa og XGBoost</dd></div>
         </dl>
 
         <nav class="kapitelnav" aria-label="Projektets dele">
@@ -53,40 +53,40 @@
         <section class="scene-del" id="problemet">
           <div class="tekst">
             <h2>Problemet</h2>
-            <p>Forestil dig Erik på 72. Han kører med metroen, går gennem byen og slutter på café.</p>
-            <p>Hvert sted støjer på sin egen måde, men hans høreapparat kan ikke kende forskel. Derfor er det hårdt at følge med i en samtale, uanset hvor han er.</p>
-            <p>Vi ville finde ud af, om et program kan genkende støjen og selv vælge det rigtige filter.</p>
+            <p>I vores projekt følger vi 72-årige Erik på en tur med metroen, gennem gågaden og ind på en café.</p>
+            <p>Baggrundsstøjen ændrer sig undervejs. Eriks høreapparat bruger det samme filter hele tiden, og han har svært ved at følge med i samtaler.</p>
+            <p>Vi undersøgte, om et program automatisk kan genkende forskellige typer støj og vælge et filter, der passer til hver type.</p>
           </div>
           <figure id="erik">
             <div class="ramme-felt">
-              <canvas class="bred" role="img" aria-label="Animation: Erik går forbi en metro, en gågade og en café. Over ham ses en stemme, og støjen oven i den skifter form for hvert sted"></canvas>
+              <canvas class="bred" role="img" aria-label="Animation: Erik går forbi en metro, en gågade og en café. Kurverne over ham viser tale og skiftende baggrundsstøj"></canvas>
               <ol class="trin-nu"><li>I metroen</li><li>På gågaden</li><li>På caféen</li></ol>
             </div>
-            <figcaption>Erik er et tænkt eksempel fra vores rapport. Kurverne er en illustration, ikke målinger.</figcaption>
+            <figcaption>Erik er en fiktiv person fra projektrapporten. Kurverne illustrerer, hvordan støjen kan variere fra sted til sted.</figcaption>
           </figure>
         </section>
 
         <section class="scene-del" id="loesningen">
           <div class="tekst">
             <h2>Løsningen</h2>
-            <p>Programmet lytter til et halvt sekund ad gangen, genkender støjen og skifter filter, mens lyden kører videre.</p>
-            <p>Lyden bliver kun forsinket omkring 8 millisekunder. Ved 10 synes de fleste, at forsinkelsen er uacceptabel.</p>
+            <p>Programmet analyserer løbende det seneste halve sekund af lyden. Når det registrerer en ny støjtype, skifter det filter uden at afbryde lyden.</p>
+            <p>Vi målte en forsinkelse på cirka 8 millisekunder. Det er under projektets grænse på 10 millisekunder.</p>
           </div>
           <figure id="genkend">
             <div class="ramme-felt">
               <canvas class="bred" role="img" aria-label="Animation: tale og støj løber gennem et filter. Når programmet har genkendt støjtypen, bliver støjen mindre på den anden side"></canvas>
-              <ol class="trin-nu"><li>Programmet lytter</li><li>Det genkender støjen</li><li>Filteret dæmper den</li></ol>
+              <ol class="trin-nu"><li>Lyden analyseres</li><li>Støjtypen identificeres</li><li>Filteret dæmper støjen</li></ol>
             </div>
-            <figcaption>Den hvide kurve er tale, den farvede er støj. Støjen skrumper lige så meget i tegningen, som vi målte i de klip, hvor den var kraftigst.</figcaption>
+            <figcaption>Den hvide kurve viser tale, og den farvede viser støj. Dæmpningen i illustrationen bygger på vores målinger i de mest støjfyldte klip.</figcaption>
           </figure>
         </section>
 
         <section class="scene-del">
           <div class="tekst">
-            <h2>Hør de fem typer&nbsp;støj</h2>
-            <p>Støj i virkeligheden er rodet. Derfor begyndte vi med fem rene typer, som er opkaldt efter farver.</p>
-            <p>Brun støj er en dyb rumlen, hvid støj hvæser, og violet støj er næsten kun lyse toner.</p>
-            <p>Pink støj er den sværeste at fjerne, fordi den ligger oven i talen.</p>
+            <h2>Lyt til fem typer&nbsp;støj</h2>
+            <p>I hverdagen blander lyde fra flere kilder sig. For at teste filtrene hver for sig brugte vi fem kunstigt fremstillede støjtyper med hver sin farvebetegnelse.</p>
+            <p>Brun støj lyder som en dyb rumlen, mens hvid støj har en hvæsende lyd. I violet støj dominerer de høje frekvenser.</p>
+            <p>Pink støj var sværest at dæmpe, fordi den overlapper med mange af de frekvenser, der er vigtige for tale.</p>
           </div>
           <figure>
             <div class="ramme-felt">
@@ -103,19 +103,19 @@
                   <button type="button" id="filter" aria-pressed="false">Filter</button>
                   <button type="button" id="stop" disabled>Stop lyden</button>
                 </div>
-                <p id="lyt-status" aria-live="polite">Skru lidt ned for lyden, vælg en type, og slå filteret til.</p>
+                <p id="lyt-status" aria-live="polite">Skru først ned for lydstyrken. Vælg en støjtype, og slå filteret til og fra for at høre forskellen.</p>
               </div>
             </div>
-            <figcaption>Linjerne viser, om støjen er kraftigst i de dybe eller de lyse toner. Lyden bliver lavet i din browser.</figcaption>
+            <figcaption>Kurverne viser, hvordan støjens energi fordeler sig på lave og høje frekvenser. Din browser genererer lyden.</figcaption>
           </figure>
         </section>
 
         <section class="scene-del" id="resultatet">
           <div class="tekst">
             <h2>Resultatet</h2>
-            <p>Vi gav programmet 300 lydklip, det aldrig havde hørt. Det genkendte 286 af dem, altså 95&nbsp;%.</p>
-            <p>Vi gik efter 98&nbsp;%, samme niveau som et tidligere system fra GN selv.</p>
-            <p>Når det gik galt, var det mest blå støj, der blev forvekslet med violet, og ren tale, der blev forvekslet med brun støj.</p>
+            <p>Vi testede den valgte model, en SVM, på 300 nye lydklip. Den klassificerede 286 korrekt, svarende til cirka 95&nbsp;%.</p>
+            <p>Vores mål var 98&nbsp;% korrekte klassifikationer med udgangspunkt i et tidligere system fra GN.</p>
+            <p>Modellen forvekslede især blå støj med violet støj og ren tale med brun støj.</p>
           </div>
           <figure>
             <div class="ramme-felt">
@@ -128,15 +128,15 @@
                 <li style="--n:45"><span>Ren tale</span><i></i><b>45 af 50</b></li>
               </ol>
             </div>
-            <figcaption>Hver prik er et lydklip. De tomme prikker er dem, programmet tog fejl af.</figcaption>
+            <figcaption>Hver prik repræsenterer et lydklip. Prikker uden fyld viser de klip, som modellen klassificerede forkert.</figcaption>
           </figure>
         </section>
 
         <section class="scene-del">
           <div class="tekst">
             <h2>Blev talen lettere at&nbsp;forstå?</h2>
-            <p>Støjen blev tydeligt mindre. I de klip, hvor støjen overdøvede talen, blev talen den kraftigste efter filteret.</p>
-            <p>Men talen blev ikke lettere at forstå, for filtrene fjerner også lidt af den. Mindre støj er altså ikke nok i sig selv.</p>
+            <p>I de mest støjfyldte klip var støjen kraftigere end talen. Efter filtreringen var talen i gennemsnit kraftigere end støjen for alle fem støjtyper.</p>
+            <p>Alligevel viste vores beregninger ingen forbedring i taleforståeligheden. En mulig forklaring er, at filtrene også fjerner dele af talesignalet.</p>
           </div>
           <figure>
             <div class="ramme-felt">
@@ -151,19 +151,19 @@
                 </ol>
               </div>
             </div>
-            <figcaption>Forholdet mellem tale og støj før (tom prik) og efter filteret (fyldt prik) i de 48 klip med mest støj. Tallet er forbedringen i decibel. Om talen kan forstås, er beregnet på computer og ikke testet på mennesker.</figcaption>
+            <figcaption>Figuren viser forholdet mellem tale og støj i de 48 mest støjfyldte klip før (tom prik) og efter filtrering (fyldt prik). Tallene angiver forbedringen i decibel. Vi beregnede taleforståeligheden uden at gennemføre lytteforsøg.</figcaption>
           </figure>
         </section>
 
         <section class="scene-del" id="forbehold">
           <div class="tekst">
             <h2>Forbehold</h2>
-            <p>Det er et forsøg under kontrollerede forhold, ikke et færdigt høreapparat.</p>
+            <p>Vi testede en prototype under kontrollerede forhold. Der er fortsat flere udfordringer, før løsningen kan bruges i et høreapparat.</p>
           </div>
           <ul class="mangler">
-              <li><h3>Støjen er lavet på computer</h3><p>I virkeligheden kommer støj fra flere steder på én gang. Da vi afspillede hvid støj og optog den med en mikrofon, tog programmet nogle gange fejl.</p></li>
-              <li><h3>Filtrene skruer ikke ned for sig selv</h3><p>De dæmper lige meget, uanset hvor meget det støjer. Er lyden næsten ren i forvejen, kan filteret gøre den dårligere.</p></li>
-              <li><h3>Det har kun kørt på en bærbar</h3><p>Et høreapparat har langt mindre regnekraft, så hastigheden skal også testes dér.</p></li>
+              <li><h3>Kunstigt fremstillet støj</h3><p>Flere samtidige støjkilder kan gøre det svært at genkende støjtypen. Selv da vi afspillede hvid støj og optog den med en mikrofon, klassificerede modellen den af og til forkert.</p></li>
+              <li><h3>Fast dæmpning</h3><p>Hvert filter dæmper de samme frekvenser lige meget uanset støjniveauet. Når der er lidt støj, kan filtreringen derfor forringe lydkvaliteten.</p></li>
+              <li><h3>Begrænset regnekraft</h3><p>Vi målte kun hastigheden på en bærbar computer. Et høreapparat har mindre regnekraft, så vi skal også teste løsningen på selve enheden.</p></li>
           </ul>
         </section>
       </article>
@@ -173,7 +173,7 @@
       <div class="omslag-tekst">
         <span>Næste projekt</span>
         <h2>Diabetestjek derhjemme</h2>
-        <p>Ni spørgsmål, man kan svare på uden en blodprøve, og et program, der vurderer risikoen for type 2-&#8288;diabetes.</p>
+        <p>Programmet vurderer risikoen for type 2-&#8288;diabetes ud fra svarene på ni spørgsmål om helbred og livsstil.</p>
         <span class="videre">Se projektet <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
@@ -181,12 +181,26 @@
 
   <footer class="fod">
     <p>Jonas Svirkær<br /><span>Diplomingeniørstuderende i AI, Aalborg Universitet</span></p>
-    <a href="index.html">Til forsiden</a>
+    <nav aria-label="Alle projekter">
+      <h2>Projekter</h2>
+      <a href="droner.html">Droner</a>
+      <a href="stoej.html" aria-current="page">Støj</a>
+      <a href="golf.html">Golf</a>
+      <a href="diabetes.html">Diabetes</a>
+      <a href="server.html">AI-&#8288;server</a>
+    </nav>
+    <nav aria-label="Forsiden">
+      <h2>Forsiden</h2>
+      <a href="index.html#projekter">Alle projekter</a>
+      <a href="index.html#vej">Min vej</a>
+      <a href="index.html#uddannelse">Uddannelse</a>
+    </nav>
+    <a class="op" href="#indhold">Til toppen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg></a>
   </footer>
 
   <script src="lys.js?v=e4840e0e"></script>
   <script src="omslag.js?v=81ebfd2c"></script>
   <script src="scener.js?v=c72eb385"></script>
-  <script src="projekter.js?v=585d17d7"></script>
+  <script src="projekter.js?v=67d3da8f"></script>
 </body>
 </html>

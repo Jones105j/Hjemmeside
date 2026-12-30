@@ -97,24 +97,37 @@
       skilt(foran, "Filter til", m.midtV, OERE - 205, ind * til);
     } },
 
-    // 100 syge træder frem bag personen, og programmet finder 69 af dem
-    { laengde: 8, stille: 6, lys: "196 48 176", tegn(bag, foran, t) {
-      const c = Math.min(60, (VENSTRE_SIDE - m.venstre) / 5, (m.hoejre - HOEJRE_SIDE) / 5, (m.bund - 75 - 60 / m.s) / 10), top = 75;
-      let fundet = 0;
-      bag.lineWidth = 1.5 / m.s;
-      for (let i = 0; i < 100; i++) {
-        const r = Math.floor(i / 10), k = i % 10, ude = k < 5 ? 4 - k : k - 5;
-        const frem = mellem(t, .1 + r * .045 + (4 - ude) * .05, .8 + r * .045 + (4 - ude) * .05);
-        const lys = i < 69 ? mellem(t, 1.7 + i * .034, 2 + i * .034) : 0;
-        const hop = Math.max(0, Math.sin(t * 2 - (ude + r) * .42)) ** 6 * mellem(t, 4.2, 5);
-        if (lys > .5) fundet++;
-        const x = mix(HOVED, k < 5 ? VENSTRE_SIDE - (ude + .5) * c : HOEJRE_SIDE + (ude + .5) * c, frem), y = top + (r + .5) * c - hop * c * .14;
-        personSti(bag, x, y, c * .74);
-        bag.strokeStyle = `rgb(255 205 246 / ${mix(.6, 1, lys) * frem})`;
+    // Bolden bliver slået bag om hovedet, og banen tegnes efter den
+    { laengde: 8, stille: 5.5, lys: "46 176 104", tegn(bag, foran, t) {
+      const jord = Math.min(600, m.bund - 80 / m.s), plads = Math.min(VENSTRE_SIDE - m.venstre, m.hoejre - HOEJRE_SIDE), H = Math.min(330, plads * 1.05);
+      const gx = m.midtV - H * .1, tee = gx + H * .06, hul = m.midtH + H * .12, top = m.staar ? 84 : 40, r = Math.max(8, 5 / m.s);
+      bag.fillStyle = "#2c8f5d";
+      for (const x of [m.midtV, m.midtH]) { bag.beginPath(); bag.ellipse(x, jord, plads * .42, H * .045, 0, 0, 7); bag.fill(); }
+      bag.strokeStyle = bag.fillStyle = "#fff";
+      bag.lineWidth = Math.max(4, 2 / m.s);
+      bag.beginPath(); bag.moveTo(hul, jord); bag.lineTo(hul, jord - H * .62); bag.stroke();
+      const vift = Math.sin(t * 2.4) * H * .02;
+      bag.beginPath(); bag.moveTo(hul, jord - H * .62); bag.lineTo(hul + H * .24, jord - H * .53 + vift); bag.lineTo(hul, jord - H * .43); bag.fill();
+      const [arm, klub] = sving(t - 1.6, [1.5, 1.46], [3.85, 5.3], [-.75, -2.4]);
+      tegnGolfer(bag, gx, jord, H, arm, klub, H * .45, ["#eef3ee", "#a9c6b5", "#74a38a"]);
+
+      const p = 1 - (1 - Math.min(1, Math.max(0, (t - 1.6) / 2.9))) ** 1.3;
+      const sted = (q) => [mix(tee, hul - H * .2, q), jord - r - 4 * (jord - r - top) * q * (1 - q)];
+      bag.lineCap = bag.lineJoin = "round";
+      for (const [tyk, a] of [[16, .14], [9, .3], [3.6, 1]]) {
+        bag.strokeStyle = `rgb(${SPOR} / ${a})`;
+        bag.lineWidth = Math.max(tyk, tyk * .6 / m.s);
+        bag.beginPath();
+        if (p) for (let i = 0; i <= 80; i++) bag.lineTo(...sted(p * i / 80));
         bag.stroke();
-        if (lys) { bag.fillStyle = `rgb(255 ${Math.round(mix(196, 240, hop))} 246 / ${lys})`; bag.fill(); }
       }
-      skilt(foran, `${fundet} ud af 100 syge fundet`, m.midtV, top + 10 * c + (m.staar ? 24 : 34) / m.s, mellem(t, 1.6, 1.9), true, `${fundet} ud af 100`);
+      const [x, y] = sted(p);
+      bag.fillStyle = "#fff";
+      bag.beginPath(); bag.arc(x, y, r, 0, 7); bag.fill();
+      bag.strokeStyle = `rgb(255 255 255 / ${mellem(t, 1.7, 2)})`;
+      bag.lineWidth = 2 / m.s;
+      bag.beginPath(); bag.arc(x, y, r * 2.8, 0, 7); bag.stroke();
+      skilt(foran, "Boldens bane", m.midtH, jord + H * .045 + 34 / m.s, mellem(t, 4.6, 4.9));
     } },
   ];
 

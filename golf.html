@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Golfboldens bane på video – Jonas Svirkær</title>
-  <meta name="description" content="En model, der finder golfbolden i hvert billede af en video, så banen kan tegnes op ligesom på tv. Miniprojekt på 3. semester." />
+  <meta name="description" content="Modellen beregner golfboldens position i hvert videobillede, så man kan tegne boldens bane ind i optagelsen. Miniprojekt på 3. semester." />
   <meta name="theme-color" content="#05060f" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jonassvirkaer.dk/golf.html" />
   <meta property="og:title" content="Golfboldens bane på video – Jonas Svirkær" />
-  <meta property="og:description" content="En model, der finder golfbolden i hvert billede af en video, så banen kan tegnes op ligesom på tv. Miniprojekt på 3. semester." />
+  <meta property="og:description" content="Modellen beregner golfboldens position i hvert videobillede, så man kan tegne boldens bane ind i optagelsen. Miniprojekt på 3. semester." />
   <meta property="og:image" content="https://jonassvirkaer.dk/Assets/jonas.png" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23101a4a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle' fill='white'%3EJS%3C/text%3E%3C/svg%3E" />
   <link rel="preload" href="Assets/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=a8ffa632" />
+  <link rel="stylesheet" href="style.css?v=777545c7" />
 </head>
 <body>
 
@@ -35,12 +35,12 @@
           </nav>
           <div class="omslag-tekst">
             <h1>Golfboldens bane på&nbsp;video</h1>
-            <p>En model, der finder golfbolden i hvert billede af en video, så banen kan tegnes op ligesom på tv.</p>
+            <p>Modellen beregner golfboldens position i hvert videobillede, så man kan tegne boldens bane ind i optagelsen.</p>
           </div>
         </header>
         <dl class="fakta">
-          <div><dt>Miniprojekt</dt><dd>3. semester, 2026, i faget Deep Learning</dd></div>
-          <div><dt>Lavet med</dt><dd>Python, PyTorch, ResNet-&#8288;18 og idéer fra TrackNet</dd></div>
+          <div><dt>Miniprojekt</dt><dd>3. semester, 2026 · Deep Learning</dd></div>
+          <div><dt>Teknologier</dt><dd>Python, PyTorch og ResNet-&#8288;18 med inspiration fra TrackNet</dd></div>
         </dl>
 
         <nav class="kapitelnav" aria-label="Projektets dele">
@@ -53,45 +53,45 @@
         <section class="scene-del" id="problemet">
           <div class="tekst">
             <h2>Problemet</h2>
-            <p>Når man ser golf på tv, følger en streg bolden gennem luften. Uden den er bolden næsten umulig at få øje på.</p>
-            <p>Vil man have stregen på sine egne videoer, skal man enten tegne den ind i hånden eller betale abonnement på et dyrt system.</p>
-            <p>Vi ville undersøge, om en model kan finde bolden af sig selv, så almindelige golfspillere også kan se deres slag.</p>
+            <p>I golftransmissioner viser en linje boldens bane gennem luften. Uden den kan det være svært at følge den lille, hvide bold på skærmen.</p>
+            <p>På egne optagelser kan man tegne banen ind manuelt eller betale for et system, der gør det automatisk.</p>
+            <p>Vi undersøgte, om en AI-&#8288;model kan lokalisere bolden i almindelige videooptagelser, så golfspillere kan følge deres egne slag.</p>
           </div>
           <figure id="slag">
             <div class="ramme-felt">
               <canvas class="bred" role="img" aria-label="Animation: en golfspiller slår til en bold på en træningsbane. Første gang er bolden svær at se. Anden gang tegnes banen op som en lysende streg"></canvas>
-              <ol class="trin-nu"><li>Bolden bliver slået</li><li>Man mister den hurtigt af syne</li><li>Modellen finder den, og banen tegnes</li></ol>
+              <ol class="trin-nu"><li>Spilleren slår til bolden</li><li>Bolden bliver svær at se</li><li>Modellen følger bolden, og banen tegnes</li></ol>
             </div>
-            <figcaption>Illustration af et klip. Vi brugte 75 klip fra YouTube, optaget på træningsbaner både i mørke og i dagslys.</figcaption>
+            <figcaption>Illustrationen gengiver et golfslag. Vores datasæt bestod af 75 klip fra YouTube optaget på træningsbaner i dagslys og mørke.</figcaption>
           </figure>
         </section>
 
         <section class="scene-del" id="loesningen">
           <div class="tekst">
             <h2>Løsningen</h2>
-            <p>Modellen får ét billede ad gangen. Den deler det op i små felter og giver hvert felt en score for, hvor meget det ligner bolden.</p>
-            <p>Scorerne bliver til ét punkt på billedet. Punkterne fra alle billederne er boldens bane.</p>
-            <p>For at lære det skulle den se eksempler. Vi gennemgik 11.165 billeder i hånden og satte et mærke på bolden i de 5.588, hvor den kunne ses.</p>
+            <p>Modellen analyserer ét videobillede ad gangen. Den opdeler billedet i små felter og giver hvert felt en score, der angiver, hvor sandsynligt det er, at bolden er i feltet.</p>
+            <p>Ud fra disse værdier beregner modellen boldens position. Når vi forbinder positionerne fra de enkelte billeder, får vi boldens bane.</p>
+            <p>Vi gennemgik 11.165 billeder manuelt og markerede boldens position i de 5.588 billeder, hvor den var helt eller delvist synlig.</p>
           </div>
           <figure id="score">
             <div class="ramme-felt">
-              <canvas class="bred" role="img" aria-label="Animation: et billede deles i felter, som lyser op, hvor de ligner bolden. Boldene i kurven lyser svagt og forsvinder igen, og til sidst peges der på den rigtige bold"></canvas>
-              <ol class="trin-nu"><li>Modellen får et billede</li><li>Hvert felt får en score</li><li>Scorerne bliver til et punkt</li></ol>
+              <canvas class="bred" role="img" aria-label="Animation: felter med en høj score lyser op. Boldene i kurven lyser svagt, før modellen markerer den rigtige bold"></canvas>
+              <ol class="trin-nu"><li>Modellen analyserer billedet</li><li>Hvert felt får en score</li><li>Boldens position beregnes</li></ol>
             </div>
-            <figcaption>Illustration. Felterne er tegnet større, end de er. Den bedste model deler billedet i 240 gange 136 felter.</figcaption>
+            <figcaption>Den bedste model bruger et gitter på 240 × 136 felter. Felterne er forstørret i illustrationen.</figcaption>
           </figure>
         </section>
 
         <section class="scene-del" id="resultatet">
           <div class="tekst">
             <h2>Resultatet</h2>
-            <p>Den bedste model rammer i gennemsnit 3,4 pixels fra bolden på et billede, der er 1.920 pixels bredt.</p>
-            <p>Vi testede på 1.133 billeder fra 12 klip, som modellen aldrig havde set.</p>
-            <p>Det tog fem modeller at nå dertil. Vælg en af dem, og se, hvor langt fra bolden den gættede.</p>
+            <p>Den bedste models beregninger afveg i gennemsnit 3,4 pixels fra vores markeringer. Vi målte afstanden på billeder med en bredde på 1.920 pixels.</p>
+            <p>Vi testede modellerne på 1.133 billeder fra 12 videoklip, som ikke indgik i træningen.</p>
+            <p>Vælg en af de fem modeller for at sammenligne resultaterne.</p>
           </div>
           <figure id="fejl">
             <div class="ramme-felt">
-              <canvas class="bred" role="img" aria-label="Et nærbillede af bolden med en cirkel om, der viser, hvor langt den valgte model i gennemsnit gættede ved siden af"></canvas>
+              <canvas class="bred" role="img" aria-label="En cirkel omkring bolden viser den valgte models gennemsnitlige afvigelse"></canvas>
               <div class="valg" role="group" aria-label="Vælg model">
                 <button type="button" data-model="1" aria-pressed="true">Model 1</button>
                 <button type="button" data-model="2" aria-pressed="false">Model 2</button>
@@ -100,41 +100,41 @@
                 <button type="button" data-model="5" aria-pressed="false">Model 5</button>
               </div>
               <div aria-live="off">
-                <p class="om"><b id="model-fejl">158,8 pixels</b> ved siden af i gennemsnit. <span id="model-om">Lærte alt fra bunden, kun ud fra vores egne billeder.</span></p>
-                <div class="maaler"><p style="--v:8.9"><span>Højst 20 pixels fra</span><i></i><b>8,9&nbsp;%</b></p></div>
+                <p class="om"><b id="model-fejl">158,8 pixels</b> i gennemsnitlig afvigelse. <span id="model-om">Vi trænede modellen fra bunden på vores egne billeder.</span></p>
+                <div class="maaler"><p style="--v:8.9"><span>Under 20 pixels</span><i></i><b>8,9&nbsp;%</b></p></div>
               </div>
             </div>
-            <figcaption>Cirklen er den gennemsnitlige fejl, tegnet i samme målestok som billedet. Søjlen viser, hvor stor en del af gættene der lå højst 20 pixels fra bolden.</figcaption>
+            <figcaption>Cirklens radius viser den gennemsnitlige afvigelse i billedets målestok. Søjlen viser andelen af billeder, hvor afvigelsen var under 20 pixels.</figcaption>
           </figure>
         </section>
 
         <section class="scene-del">
           <div class="tekst">
-            <h2>Hvorfor gættede de første ved siden&nbsp;af?</h2>
-            <p>De første modeller pressede hele billedet sammen til en række tal, før de svarede. Undervejs glemte de, hvor på billedet de havde set hvad.</p>
-            <p>Derfor gættede de ofte midt i billedet, selv når bolden lå stille på måtten.</p>
-            <p>Det vendte, da modellen fik lov at pege direkte på et sted i billedet. Så faldt fejlen fra over 100 pixels til 17. Men den kunne stadig forveksle bolden med andre hvide ting, fx boldene i kurven. Da den også fik blik for omgivelserne, kom den ned på 3,4.</p>
+            <h2>Hvorfor ramte de første modeller ved&nbsp;siden&nbsp;af?</h2>
+            <p>De to første modeller beregnede et gennemsnit for hvert kendetegn i billedet. Dermed mistede de oplysninger om, hvor i billedet de enkelte kendetegn optrådte.</p>
+            <p>Derfor placerede modellerne ofte bolden midt i billedet, selv når den lå stille på måtten.</p>
+            <p>Da vi i stedet beregnede positionen ud fra de enkelte felter, faldt den gennemsnitlige fejl fra over 100 til 17,2 pixels. Modellen kunne dog stadig forveksle bolden med andre hvide genstande. Den sidste model inddrog et større område omkring bolden og fik fejlen ned på 3,4 pixels.</p>
           </div>
           <figure id="midten">
             <div class="ramme-felt">
               <ol class="par">
-                <li><canvas role="img" aria-label="Model 2 gætter midt i billedet, mens bolden ligger på måtten"></canvas><h3>Model 2</h3><p>47,9&nbsp;% af gættene lå tæt på bolden</p></li>
-                <li><canvas role="img" aria-label="Model 5 følger bolden hele vejen"></canvas><h3>Model 5</h3><p>99,3&nbsp;% af gættene lå tæt på bolden</p></li>
+                <li><canvas role="img" aria-label="Model 2 placerer bolden midt i billedet, mens bolden ligger på måtten"></canvas><h3>Model 2</h3><p>47,9&nbsp;% af positionerne lå tæt på bolden</p></li>
+                <li><canvas role="img" aria-label="Model 5 følger bolden hele vejen"></canvas><h3>Model 5</h3><p>99,3&nbsp;% af positionerne lå tæt på bolden</p></li>
               </ol>
             </div>
-            <figcaption>Illustration. Tallene er fra ét af testklippene med 426 billeder. Tæt på betyder højst 20 pixels fra.</figcaption>
+            <figcaption>Tallene gælder ét testklip med 426 billeder. En position regnes her for tæt på bolden, når afvigelsen er under 20 pixels.</figcaption>
           </figure>
         </section>
 
         <section class="scene-del" id="forbehold">
           <div class="tekst">
             <h2>Forbehold</h2>
-            <p>Modellen er god til den slags videoer, vi har trænet den på. Den er ikke prøvet på meget andet.</p>
+            <p>Modellen var præcis på optagelser, der lignede træningsmaterialet. Vi ved mindre om, hvordan den klarer sig under andre forhold.</p>
           </div>
           <ul class="mangler">
-              <li><h3>Dagslys er sværere</h3><p>I klippene fra dagslys var fejlen 24,4 pixels mod omkring 2 i mørke. Kun 507 af de 5.588 billeder med en bold er optaget i dagslys.</p></li>
-              <li><h3>Den kan lære stedet i stedet for bolden</h3><p>Klippene er filmet fra næsten samme sted, så bolden flyver samme vej hver gang. Nogle af de første modeller fulgte et slag gennem luften, selv om bolden aldrig blev ramt.</p></li>
-              <li><h3>Den gætter altid</h3><p>Vi trænede og testede kun på billeder, hvor bolden kan ses. Modellen peger derfor også et sted hen, når bolden er ude af billedet.</p></li>
+              <li><h3>Større afvigelser i dagslys</h3><p>I dagslys var den gennemsnitlige fejl 24,4 pixels mod omkring 2 pixels i mørke. Kun 507 af de 5.588 billeder med en markeret bold var optaget i dagslys.</p></li>
+              <li><h3>Kameravinklen kan påvirke resultatet</h3><p>Mange klip var optaget fra næsten samme vinkel. De tidlige modeller så ud til at lære et typisk bevægelsesmønster. I ét klip beregnede de en bane gennem luften, selv om bolden lå stille.</p></li>
+              <li><h3>Modellen angiver altid en position</h3><p>Vi trænede og testede kun på billeder, hvor vi kunne markere bolden. Modellen angiver derfor også en position, når bolden er uden for billedet.</p></li>
           </ul>
         </section>
       </article>
@@ -144,7 +144,7 @@
       <div class="omslag-tekst">
         <span>Næste projekt</span>
         <h2>AI på vores egen&nbsp;server</h2>
-        <p>Man sender et billede eller et spørgsmål fra én computer og får svar fra to AI-&#8288;modeller, der kører på en anden.</p>
+        <p>På vores egen server analyserer én AI-&#8288;model billeder, mens en anden besvarer spørgsmål.</p>
         <span class="videre">Se projektet <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
@@ -152,13 +152,27 @@
 
   <footer class="fod">
     <p>Jonas Svirkær<br /><span>Diplomingeniørstuderende i AI, Aalborg Universitet</span></p>
-    <a href="index.html">Til forsiden</a>
+    <nav aria-label="Alle projekter">
+      <h2>Projekter</h2>
+      <a href="droner.html">Droner</a>
+      <a href="stoej.html">Støj</a>
+      <a href="golf.html" aria-current="page">Golf</a>
+      <a href="diabetes.html">Diabetes</a>
+      <a href="server.html">AI-&#8288;server</a>
+    </nav>
+    <nav aria-label="Forsiden">
+      <h2>Forsiden</h2>
+      <a href="index.html#projekter">Alle projekter</a>
+      <a href="index.html#vej">Min vej</a>
+      <a href="index.html#uddannelse">Uddannelse</a>
+    </nav>
+    <a class="op" href="#indhold">Til toppen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg></a>
   </footer>
 
   <script src="lys.js?v=e4840e0e"></script>
   <script src="omslag.js?v=81ebfd2c"></script>
   <script src="scener.js?v=c72eb385"></script>
-  <script src="golf.js?v=fbf3ef2e"></script>
-  <script src="projekter.js?v=585d17d7"></script>
+  <script src="golf.js?v=c16b70a7"></script>
+  <script src="projekter.js?v=67d3da8f"></script>
 </body>
 </html>

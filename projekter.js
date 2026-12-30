@@ -51,8 +51,8 @@ if (document.querySelector(".felt")) {
     for (const p of prikker) p.maal = [samlet[p.nr], p.syg ? syge[s++] : raske[k++], slut[p.gruppe][taeller[p.gruppe]++]];
     maerker.innerHTML =
       maerke(97, v, h * .54, "9.683", "med diabetes", 1) + maerke(79, r, h * .54, "7.965", "uden diabetes", 1) +
-      maerke(67, v, o, "6.687", "syge, som blev fundet", 2) + maerke(30, r, o, "2.996", "syge, som blev overset", 2) +
-      maerke(37, v, n, "3.733", "advaret uden grund", 2) + maerke(42, r, n, "4.232", "uden diabetes, ikke advaret", 2);
+      maerke(67, v, o, "6.687", "sandt positive", 2) + maerke(30, r, o, "2.996", "falsk negative", 2) +
+      maerke(37, v, n, "3.733", "falsk positive", 2) + maerke(42, r, n, "4.232", "sandt negative", 2);
     for (const p of prikker) if (p.x === undefined || roligt) [p.x, p.y] = p.maal[Math.max(trin, 0)];
     vis();
     start();
@@ -146,7 +146,7 @@ if (document.querySelector(".simulator")) {
     cancelAnimationFrame(tur);
     tur = 0;
     knap.setAttribute("aria-pressed", "false");
-    knap.textContent = "Se den komme i rigtig tid";
+    knap.textContent = "Se dronen nærme sig i realtid";
     linje.setAttribute("aria-live", "polite");
   };
   knap.addEventListener("click", () => {
@@ -180,11 +180,11 @@ if (document.querySelector(".lytter")) {
 
   // b: hældning i dB pr. oktav. Filtrene er tabel 4.7 i rapporten
   const TYPER = {
-    violet: { navn: "Violet", b: 6, farve: "#b48cff", filter: ["lav", 97, 4000], om: "Violet støj er næsten kun lyse toner. Filteret skærer det meste over 4.000 Hz fra." },
-    blaa: { navn: "Blå", b: 3, farve: "#4f86f7", filter: ["lav", 97, 2500], om: "Blå støj er skarp og mest lyse toner. Filteret skærer det meste over 2.500 Hz fra." },
-    hvid: { navn: "Hvid", b: 0, farve: "#f3f1f7", filter: ["snit", 21], om: "Hvid støj er lige kraftig ved alle toner og hvæser. Filteret glatter lyden ud." },
-    pink: { navn: "Pink", b: -3, farve: "#ec8fc8", filter: ["hoej", 481, 120], om: "Pink støj ligger oven i talen. Filteret kan kun tage det dybeste, under 120 Hz." },
-    brun: { navn: "Brun", b: -6, farve: "#b9804c", filter: ["hoej", 481, 120], om: "Brun støj er en dyb rumlen. Filteret tager det dybeste, under 120 Hz." },
+    violet: { navn: "Violet", b: 6, farve: "#b48cff", filter: ["lav", 97, 4000], om: "De høje frekvenser dominerer i violet støj. Filteret dæmper frekvenser over 4.000 Hz." },
+    blaa: { navn: "Blå", b: 3, farve: "#4f86f7", filter: ["lav", 97, 2500], om: "Blå støj lyder skarp, fordi de høje frekvenser dominerer. Filteret dæmper frekvenser over 2.500 Hz." },
+    hvid: { navn: "Hvid", b: 0, farve: "#f3f1f7", filter: ["snit", 21], om: "I hvid støj er energien jævnt fordelt over frekvenserne. Filteret udjævner signalet med et glidende gennemsnit." },
+    pink: { navn: "Pink", b: -3, farve: "#ec8fc8", filter: ["hoej", 481, 120], om: "Pink støj overlapper med talens frekvenser og er derfor svær at dæmpe. Filteret dæmper frekvenser under 120 Hz." },
+    brun: { navn: "Brun", b: -6, farve: "#b9804c", filter: ["hoej", 481, 120], om: "Brun støj lyder som en dyb rumlen. Filteret dæmper frekvenser under 120 Hz." },
   };
 
   // FIR-koefficienter: glidende gennemsnit eller en vinduesvægtet sinc

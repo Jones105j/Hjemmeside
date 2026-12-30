@@ -130,12 +130,12 @@ const lille = (w) => Math.max(13, Math.min(17, w * .026));
   const figur = document.querySelector("#proev"), canvas = figur.querySelector("canvas"), knapper = [...figur.querySelectorAll("[data-test]")], svar = figur.querySelector("#svar");
   // stop: den kontrol, der afviser. 0 er nøglen, 1 er antallet, 2 er indholdet
   const test = {
-    hest: { slags: "billede", kode: 200, tekst: "Billedmodellen er 99,2 % sikker på, at det er en fuks, altså en rødbrun hest." },
-    spoerg: { slags: "besked", kode: 200, tekst: "»Det største dyr i verden er blåhvalen.« Sprogmodellen er lille, så et svar er ikke altid et rigtigt svar." },
-    oedelagt: { slags: "oedelagt", kode: 400, stop: 2, tekst: "Filen kan ikke læses som et billede, så modellen bliver slet ikke spurgt." },
-    tom: { slags: "tom", kode: 422, stop: 2, tekst: "Der skal være mindst én besked at svare på." },
-    noegle: { slags: "billede", kode: 401, stop: 0, tekst: "Serveren kender ikke nøglen." },
-    seks: { slags: "billede", kode: 429, stop: 1, antal: 6, tekst: "De første fem slipper igennem. Den sjette kommer for hurtigt, for grænsen er fem på 60 sekunder." },
+    hest: { slags: "billede", kode: 200, tekst: "Billedmodellen genkender en fuks, en rødbrun hest, med en sikkerhed på 99,2 %." },
+    spoerg: { slags: "besked", kode: 200, tekst: "»Det største dyr i verden er blåhvalen.« Testen viser, at modellen svarer. Den kontrollerer ikke, om svaret er korrekt." },
+    oedelagt: { slags: "oedelagt", kode: 400, stop: 2, tekst: "Serveren kan ikke læse billedfilen og afviser den, før modellen modtager den." },
+    tom: { slags: "tom", kode: 422, stop: 2, tekst: "Forespørgslen skal indeholde mindst én besked." },
+    noegle: { slags: "billede", kode: 401, stop: 0, tekst: "Serveren afviser forespørgslen, fordi API-nøglen er ugyldig." },
+    seks: { slags: "billede", kode: 429, stop: 1, antal: 6, tekst: "Serveren godkender de første fem forespørgsler og afviser den sjette, fordi grænsen på fem inden for 60 sekunder er nået." },
   };
   const NAVNE = ["Nøgle", "Antal", "Indhold"];
   let flade = tilpas(canvas), valgt = test.hest, t = roligt ? 99 : 0, sidst = 0, koerer = false, vist = false;
@@ -222,7 +222,7 @@ const lille = (w) => Math.max(13, Math.min(17, w * .026));
     const t = tid % RUNDE, nu = Math.min(120, Math.max(0, (t - .3) * 17)), px = lille(w), x = (sek) => 2 + sek / 120 * (w - 4), r = Math.min(7.5, w * .0105 + .5);
     ctx.clearRect(0, 0, w, h);
     ctx.globalAlpha = mellem(t, 0, .3) * (1 - mellem(t, RUNDE - .4, RUNDE));
-    [["Fast minut", h * .265, false], ["Glidende minut", h * .765, true]].forEach(([navn, y, glider]) => {
+    [["Fast interval", h * .265, false], ["Glidende interval", h * .765, true]].forEach(([navn, y, glider]) => {
       const op = h * .115;
       skriv(ctx, navn, 0, y - op - px * 1.5, px * 1.12, LYS, "left", 500);
       // Vinduet, der tælles i
@@ -247,7 +247,7 @@ const lille = (w) => Math.max(13, Math.min(17, w * .026));
       talt = ja.filter((v) => v >= a && v <= b).length;
       skriv(ctx, `${talt} af 5 brugt`, w, y - op - px * 1.5, px, talt === 5 ? AFVIST : "#b4b3c9", "right");
       const slut = mellem(nu, 78, 86);
-      if (slut) { ctx.save(); ctx.globalAlpha *= slut; skriv(ctx, glider ? "Fem får svar, fem bliver afvist" : "Alle ti slipper igennem", 0, y + op + px * 1.4, px, glider ? LYS : AFVIST, "left"); ctx.restore(); }
+      if (slut) { ctx.save(); ctx.globalAlpha *= slut; skriv(ctx, glider ? "Fem får svar, fem bliver afvist" : "Alle ti godkendes", 0, y + op + px * 1.4, px, glider ? LYS : AFVIST, "left"); ctx.restore(); }
       ctx.fillStyle = "#fff";
       ctx.fillRect(x(nu) - 1, y - op - 4, 2, op * 2 + 8);
     });

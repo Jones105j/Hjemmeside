@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AI på vores egen server – Jonas Svirkær</title>
-  <meta name="description" content="Man sender et billede eller et spørgsmål fra én computer og får svar fra to AI-modeller, der kører på en anden. Miniprojekt på 3. semester." />
+  <meta name="description" content="På vores egen server analyserer én AI-model billeder, mens en anden besvarer spørgsmål. Miniprojekt på 3. semester." />
   <meta name="theme-color" content="#05060f" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jonassvirkaer.dk/server.html" />
   <meta property="og:title" content="AI på vores egen server – Jonas Svirkær" />
-  <meta property="og:description" content="Man sender et billede eller et spørgsmål fra én computer og får svar fra to AI-modeller, der kører på en anden. Miniprojekt på 3. semester." />
+  <meta property="og:description" content="På vores egen server analyserer én AI-model billeder, mens en anden besvarer spørgsmål. Miniprojekt på 3. semester." />
   <meta property="og:image" content="https://jonassvirkaer.dk/Assets/jonas.png" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23101a4a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle' fill='white'%3EJS%3C/text%3E%3C/svg%3E" />
   <link rel="preload" href="Assets/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=a8ffa632" />
+  <link rel="stylesheet" href="style.css?v=777545c7" />
 </head>
 <body>
 
@@ -35,12 +35,12 @@
           </nav>
           <div class="omslag-tekst">
             <h1>AI på vores egen&nbsp;server</h1>
-            <p>Man sender et billede eller et spørgsmål fra én computer og får svar fra to AI-&#8288;modeller, der kører på en anden.</p>
+            <p>På vores egen server analyserer én AI-&#8288;model billeder, mens en anden besvarer spørgsmål.</p>
           </div>
         </header>
         <dl class="fakta">
-          <div><dt>Miniprojekt</dt><dd>3. semester, 2026, i faget AI-&#8288;systemer og infrastruktur</dd></div>
-          <div><dt>Lavet med</dt><dd>Python, FastAPI, Docker, SQLite, ResNet-&#8288;18 og Qwen2.5</dd></div>
+          <div><dt>Miniprojekt</dt><dd>3. semester, 2026 · AI-&#8288;systemer og infrastruktur</dd></div>
+          <div><dt>Teknologier</dt><dd>Python, FastAPI, Docker, SQLite, ResNet-&#8288;18 og Qwen2.5</dd></div>
         </dl>
 
         <nav class="kapitelnav" aria-label="Projektets dele">
@@ -53,83 +53,83 @@
         <section class="scene-del" id="problemet">
           <div class="tekst">
             <h2>Problemet</h2>
-            <p>Når et program bruger AI, ligger modellen tit på en server et andet sted. Programmet sender et spørgsmål afsted og får et svar tilbage.</p>
-            <p>Det kan gå galt på to måder. Brugerne kan sende noget forkert eller alt for meget på én gang, så serveren går ned.</p>
-            <p>Og serveren kræver helt bestemte programmer og modeller, så den er svær at få til at køre ens på en anden computer.</p>
+            <p>Mange programmer bruger en AI-&#8288;model, der kører på en server. Programmet sender en forespørgsel til serveren, som behandler den og returnerer et svar.</p>
+            <p>Serveren skal kunne afvise ugyldige forespørgsler og håndtere, at mange brugere sender forespørgsler samtidig.</p>
+            <p>Samtidig skal serveren fungere ens på forskellige computere, selv om den kræver bestemte versioner af både software og modeller.</p>
           </div>
           <figure id="pres">
             <div class="ramme-felt">
-              <canvas class="bred" role="img" aria-label="Animation: en computer sender et spørgsmål til en server og får svar. Så sender tre computere mange og ødelagte forespørgsler på én gang, og serveren går ned"></canvas>
-              <ol class="trin-nu"><li>Ét spørgsmål, ét svar</li><li>Fejl og alt for mange på én gang</li><li>Serveren går ned</li></ol>
+              <canvas class="bred" role="img" aria-label="Animation: en computer sender et spørgsmål til en server og får svar. Derefter sender tre computere mange forespørgsler samtidig. Nogle indeholder ugyldige data, og serveren overbelastes"></canvas>
+              <ol class="trin-nu"><li>Ét spørgsmål, ét svar</li><li>Ugyldige data og høj belastning</li><li>Serveren overbelastes</li></ol>
             </div>
-            <figcaption>Illustration af en server uden beskyttelse.</figcaption>
+            <figcaption>Illustrationen viser, hvordan en server uden adgangskontrol og begrænsning af trafikken kan blive overbelastet.</figcaption>
           </figure>
         </section>
 
         <section class="scene-del" id="loesningen">
           <div class="tekst">
             <h2>Løsningen</h2>
-            <p>Vi pakkede det hele i en container med Docker. Det er en lukket pakke med alt, hvad serveren skal bruge.</p>
-            <p>I pakken ligger også de to modeller: en, der genkender ting på billeder, og en lille sprogmodel, man kan skrive med.</p>
-            <p>Derfor kan serveren starte uden internet, og ingen spørgsmål bliver sendt videre til fx OpenAI.</p>
+            <p>Vi brugte Docker til at samle serverens kode, biblioteker og modeller i én pakke, som kan køre på forskellige computere.</p>
+            <p>Pakken indeholder en billedmodel, der genkender motiver, og en sprogmodel, der besvarer spørgsmål.</p>
+            <p>Begge modeller kører lokalt. Serveren kan derfor starte uden internetadgang og behandle forespørgsler uden at sende dem til eksterne tjenester.</p>
           </div>
           <figure id="lag">
             <div class="ramme-felt">
               <canvas class="bred" role="img" aria-label="Animation: fem lag stables i en pakke. Når koden ændres, skiftes kun det øverste lag. Til sidst kopieres pakken til en anden computer"></canvas>
-              <ol class="trin-nu"><li>Alt pakkes lag for lag</li><li>Ny kode skifter kun det øverste lag</li><li>Pakken kan køre på andre computere</li></ol>
+              <ol class="trin-nu"><li>Docker bygger pakken i lag</li><li>Kun det øverste lag ændres</li><li>Pakken kan flyttes til en anden computer</li></ol>
             </div>
-            <figcaption>Illustration. De nederste lag tager lang tid at hente, så det sparer tid, at de kan bruges igen.</figcaption>
+            <figcaption>Når vi ændrer serverens kode, kan Docker genbruge de underliggende lag. Det sparer tid, fordi vi undgår at hente modeller og biblioteker igen.</figcaption>
           </figure>
         </section>
 
         <section class="scene-del" id="resultatet">
           <div class="tekst">
             <h2>Resultatet</h2>
-            <p>Vi startede serveren på én computer og testede den fra en anden. Alle otte test gav det svar, de skulle.</p>
-            <p>Hver forespørgsel bliver tjekket, før en model går i gang: Er nøglen gyldig? Er der spurgt for mange gange? Giver indholdet mening?</p>
-            <p>Her er seks af testene. Prøv at sende dem.</p>
+            <p>Vi kørte serveren på én computer og testede den fra en anden. I alle otte test returnerede serveren den forventede statuskode.</p>
+            <p>Før en model behandler en forespørgsel, kontrollerer serveren API-&#8288;nøglen, antallet af tidligere forespørgsler og formatet på de indsendte data.</p>
+            <p>Vælg en af de seks test nedenfor for at se, hvordan serveren reagerede.</p>
           </div>
           <figure id="proev">
             <div class="ramme-felt">
-              <canvas class="bane" role="img" aria-label="En forespørgsel på vej fra en computer gennem tre kontroller, nøgle, antal og indhold, til serveren"></canvas>
+              <canvas class="bane" role="img" aria-label="Serveren kontrollerer nøglen, antallet af forespørgsler og indholdet, før en model behandler forespørgslen"></canvas>
               <p id="svar" aria-live="polite"></p>
               <div class="valg" role="group" aria-label="Vælg, hvad der bliver sendt">
                 <button type="button" data-test="hest" aria-pressed="true">Billede af en hest</button>
                 <button type="button" data-test="spoerg" aria-pressed="false">Et spørgsmål</button>
-                <button type="button" data-test="oedelagt" aria-pressed="false">Ødelagt billede</button>
-                <button type="button" data-test="tom" aria-pressed="false">Tom besked</button>
-                <button type="button" data-test="noegle" aria-pressed="false">Forkert nøgle</button>
-                <button type="button" data-test="seks" aria-pressed="false">Seks på et minut</button>
+                <button type="button" data-test="oedelagt" aria-pressed="false">Ugyldig billedfil</button>
+                <button type="button" data-test="tom" aria-pressed="false">Tom beskedliste</button>
+                <button type="button" data-test="noegle" aria-pressed="false">Ugyldig nøgle</button>
+                <button type="button" data-test="seks" aria-pressed="false">Seks forespørgsler</button>
               </div>
             </div>
-            <figcaption>En genfortælling af vores test. Siden her sender ikke noget til serveren. Sprogmodellens svar er oversat og forkortet.</figcaption>
+            <figcaption>Demonstrationen gengiver vores test uden at sende data til serveren. Vi har oversat og forkortet sprogmodellens svar.</figcaption>
           </figure>
         </section>
 
         <section class="scene-del">
           <div class="tekst">
-            <h2>Hvorfor et glidende&nbsp;minut?</h2>
-            <p>Hver nøgle må bruges fem gange på et minut. Men hvornår begynder minuttet?</p>
-            <p>Hvis tælleren nulstilles, hver gang uret runder et nyt minut, kan man snyde. Man sender fem lige før og fem lige efter.</p>
-            <p>Derfor ser serveren altid på de seneste 60 sekunder, uanset hvad klokken er.</p>
+            <h2>Hvordan tæller serveren forespørgsler?</h2>
+            <p>Serveren tillader højst fem forespørgsler pr. API-&#8288;nøgle inden for 60 sekunder.</p>
+            <p>Hvis tælleren blev nulstillet ved hvert minutskifte, kunne en bruger sende fem forespørgsler lige før skiftet og fem lige efter.</p>
+            <p>Derfor tæller serveren ved hver ny forespørgsel, hvor mange den har registreret på samme nøgle i de seneste 60 sekunder.</p>
           </div>
           <figure id="minut">
             <div class="ramme-felt">
-              <canvas class="bred" role="img" aria-label="Animation: ti forespørgsler lige omkring et minutskifte. Med et fast minut slipper alle ti igennem. Med et glidende minut får fem svar, og fem bliver afvist"></canvas>
+              <canvas class="bred" role="img" aria-label="Animation: ti forespørgsler lige omkring et minutskifte. Med faste intervaller godkendes alle ti. Med et glidende interval godkendes fem og afvises fem"></canvas>
             </div>
-            <figcaption>Illustration. Prikker får svar, krydser bliver afvist. Det oplyste felt er det minut, der tælles i.</figcaption>
+            <figcaption>Det fremhævede felt viser den periode, serveren tæller i. Prikker markerer godkendte forespørgsler og krydser afviste forespørgsler.</figcaption>
           </figure>
         </section>
 
         <section class="scene-del" id="forbehold">
           <div class="tekst">
             <h2>Forbehold</h2>
-            <p>Serveren virker, men den er ikke klar til at blive åbnet for alle.</p>
+            <p>Serveren fungerede i vores test. Før vi kan give offentlig adgang, skal vi dog løse flere problemer.</p>
           </div>
           <ul class="mangler">
-              <li><h3>Den bliver langsom, når flere spørger</h3><p>Begge modeller kører på computerens almindelige processor. Især sprogmodellen bliver langsom, når der kommer flere spørgsmål på én gang. Et grafikkort kunne hjælpe.</p></li>
-              <li><h3>Nøglerne er ikke krypteret</h3><p>Serveren bruger HTTP og ikke HTTPS, så nøglen bliver sendt i klar tekst.</p></li>
-              <li><h3>Man kan blive ved med at gætte</h3><p>Grænsen på fem tæller ikke forespørgsler med forkert nøgle. Der er altså ikke noget loft over, hvor mange nøgler man kan prøve.</p></li>
+              <li><h3>Længere svartid ved høj belastning</h3><p>Begge modeller kører på computerens processor. Ved flere samtidige forespørgsler stiger især sprogmodellens svartid. Et grafikkort kan muligvis reducere den.</p></li>
+              <li><h3>Ukrypteret forbindelse</h3><p>Serveren bruger HTTP frem for HTTPS. Det betyder, at API-&#8288;nøglerne sendes i klartekst.</p></li>
+              <li><h3>Ubegrænset antal ugyldige forsøg</h3><p>Forespørgsler med en ugyldig nøgle tæller ikke med i grænsen på fem. Serveren begrænser derfor ikke antallet af forsøg med ugyldige nøgler.</p></li>
           </ul>
         </section>
       </article>
@@ -139,7 +139,7 @@
       <div class="omslag-tekst">
         <span>Næste projekt</span>
         <h2>Et kamera, der opdager&nbsp;droner</h2>
-        <p>Systemet overvåger himlen omkring fx en lufthavn og giver vagten besked, når det får øje på en drone.</p>
+        <p>Systemet overvåger luftrummet omkring eksempelvis en lufthavn og advarer vagten, når det registrerer en drone.</p>
         <span class="videre">Se projektet <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
@@ -147,13 +147,27 @@
 
   <footer class="fod">
     <p>Jonas Svirkær<br /><span>Diplomingeniørstuderende i AI, Aalborg Universitet</span></p>
-    <a href="index.html">Til forsiden</a>
+    <nav aria-label="Alle projekter">
+      <h2>Projekter</h2>
+      <a href="droner.html">Droner</a>
+      <a href="stoej.html">Støj</a>
+      <a href="golf.html">Golf</a>
+      <a href="diabetes.html">Diabetes</a>
+      <a href="server.html" aria-current="page">AI-&#8288;server</a>
+    </nav>
+    <nav aria-label="Forsiden">
+      <h2>Forsiden</h2>
+      <a href="index.html#projekter">Alle projekter</a>
+      <a href="index.html#vej">Min vej</a>
+      <a href="index.html#uddannelse">Uddannelse</a>
+    </nav>
+    <a class="op" href="#indhold">Til toppen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg></a>
   </footer>
 
   <script src="lys.js?v=e4840e0e"></script>
   <script src="omslag.js?v=81ebfd2c"></script>
   <script src="scener.js?v=c72eb385"></script>
-  <script src="server.js?v=c0ddbb8f"></script>
-  <script src="projekter.js?v=585d17d7"></script>
+  <script src="server.js?v=30340822"></script>
+  <script src="projekter.js?v=67d3da8f"></script>
 </body>
 </html>

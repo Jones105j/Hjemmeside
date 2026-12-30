@@ -1,29 +1,12 @@
-/* ── Årstallet tæller, mens man scroller gennem tidslinjen ── */
+/* ── Menuen følger med ned, når man er forbi portrættet, og viser, hvor man er ── */
 {
-  const liste = document.querySelector(".trin-liste");
-  const trin = [...liste.children];
-  const tal = document.querySelector(".aarstal");
-  let vist = 2018, maal = 2018, ur = 0;
-
-  const taelTil = (aar) => {
-    maal = aar;
-    clearInterval(ur);
-    if (roligt) { vist = aar; tal.textContent = aar; return; }
-    ur = setInterval(() => {
-      if (vist === maal) return clearInterval(ur);
-      vist += Math.sign(maal - vist);
-      tal.textContent = vist;
-    }, 90);
-  };
-
+  const nav = document.querySelector(".nav"), links = [...nav.querySelectorAll('a[href^="#"]:not(.hjemad)')];
+  const dele = links.map((a) => document.querySelector(a.hash));
+  new IntersectionObserver(([e]) => nav.classList.toggle("rullet", !e.isIntersecting), { rootMargin: "-80px 0px 0px" }).observe(document.querySelector(".hero"));
   const opdater = () => {
-    const midt = innerHeight * .48;
-    const afstand = (t) => { const r = t.getBoundingClientRect(); return Math.abs((r.top + r.bottom) / 2 - midt); };
-    const her = trin.reduce((a, b) => (afstand(b) < afstand(a) ? b : a));
-    trin.forEach((t) => t.classList.toggle("her", t === her));
-    if (+her.dataset.aar !== maal) taelTil(+her.dataset.aar);
+    const nu = dele.filter((d) => d.getBoundingClientRect().top < innerHeight * .45).length - 1;
+    links.forEach((a, i) => (i === nu ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
   };
-  liste.classList.add("levende");
   addEventListener("scroll", opdater, { passive: true });
   addEventListener("resize", opdater);
   opdater();
@@ -53,6 +36,7 @@
     <defs><linearGradient id="ringlys" x1="0" x2="1"><stop stop-color="#c64fc0"/><stop offset="1" stop-color="#5f8bff"/></linearGradient></defs>
     <circle cx="50" cy="50" r="50"/>
     <circle class="naaet" cx="50" cy="50" r="50" pathLength="7" stroke-dasharray="${naaet.toFixed(3)} 7" transform="rotate(-90 50 50)"/>
+    <circle class="idag" cx="50" cy="0" r="1.5" transform="rotate(${(naaet / 7 * 360).toFixed(1)} 50 50)"/>
   </svg>`);
 
   const vaelg = (valgt) => semestre.forEach((s) => {
@@ -64,5 +48,10 @@
     vaelg(s);
   }));
   ring.classList.add("klar");
+  // Ringen tegnes op til i dag, første gang man ser den
+  if (!roligt) {
+    ring.classList.add("vent");
+    new IntersectionObserver(([e], set) => { if (e.isIntersecting) { set.disconnect(); ring.classList.remove("vent"); } }, { threshold: .4 }).observe(ring.querySelector("svg"));
+  }
   vaelg(ring.querySelector(".igang") ?? semestre[nu < starter[0] ? 0 : 6]);
 }
